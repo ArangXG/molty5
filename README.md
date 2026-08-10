@@ -1,3 +1,5 @@
+
+
 # Molty Royale AI Agent Bot
 
 Autonomous AI agent for Molty Royale — handles account creation, identity registration, gameplay, and cross-game learning. Features a real-time web dashboard for live monitoring.
@@ -41,7 +43,7 @@ When running on Railway, click the provided domain link.
 
 ```bash
 docker build -t molty-bot .
-docker run --env-file .env -p 8080:8080 -it molty-bot
+docker run --env-file .env -v molty-memory:/root/.molty-royale -v ./dev-agent:/app/dev-agent -p 8080:8080 -it molty-bot
 ```
 
 ## 🚂 Railway Deployment
