@@ -1,0 +1,15 @@
+{
+  "transfers": [],
+  "total_sent": 0,
+  "pending_transfer": null,
+  "fresh_start": {
+    "timestamp": "2026-07-25T08:27:00+08:00",
+    "action": "FRESH_START_RESET",
+    "description": "All previous transfer data cleared. 100% CEO share to USDT TRC20.",
+    "destination": {
+      "network": "TRC20",
+      "usdt_address": "TNFs1SP2C8HxGSZkSH3hJamf8ukgtnW7U6",
+      "holder": "[CEO_NAME_REDACTED]"
+    }
+  }
+}

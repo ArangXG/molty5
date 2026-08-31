@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: mahalakshmi-staging
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt && pip install -r maha-sales-engine/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT --log-level info
+    healthCheckPath: /health
+    envVars:
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: http://localhost:3000
+      - key: LOG_LEVEL
+        value: INFO
+      - key: MAHA_ENV
+        value: staging
+      - key: MAHA_RESEARCH_TIMEOUT
+        value: "15"

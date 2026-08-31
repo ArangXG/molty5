@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income Generator - MAHA AIOS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--p:#1a5f5a;--pd:#0d3d3a;--s:#22c55e;--w:#f59e0b;--d:#ef4444}
+        body{font-family:'Nunito',sans-serif;background:#f5f7fa}
+        .header{background:linear-gradient(135deg,var(--p),var(--pd));color:white;padding:25px 30px;text-align:center}
+        .header h1{font-size:1.8rem;margin-bottom:5px}
+        .container{max-width:1400px;margin:0 auto;padding:25px}
+        .kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-bottom:25px}
+        .kpi-card{background:white;border-radius:15px;padding:20px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.05)}
+        .kpi-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 12px;color:white}
+        .kpi-value{font-size:1.8rem;font-weight:700;color:var(--p)}
+        .kpi-label{color:#64748b;font-size:0.85rem;margin-top:5px}
+        .card{background:white;border-radius:15px;padding:25px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.05)}
+        .card-title{font-size:1.1rem;font-weight:700;color:#1e293b;margin-bottom:15px}
+        .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+        .deal-card{background:#f0fdf4;border-radius:10px;padding:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+        .deal-amount{font-size:1.3rem;font-weight:700;color:var(--s)}
+        .status-paid{background:#dcfce7;color:#166534;padding:4px 10px;border-radius:20px;font-size:0.75rem}
+        .status-pending{background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-size:0.75rem}
+        .progress-bar{background:#e2e8f0;height:20px;border-radius:10px;overflow:hidden;margin:15px 0}
+        .progress-fill{height:100%;border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:0.8rem}
+        .lead-card{background:#f8fafc;border-radius:10px;padding:15px;margin-bottom:10px;border-left:4px solid var(--s)}
+        .target-card{background:linear-gradient(135deg,var(--p),var(--pd));color:white;border-radius:15px;padding:25px;text-align:center}
+        .target-value{font-size:2.5rem;font-weight:700}
+        .product-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
+        .product-card{background:#f8fafc;border-radius:10px;padding:15px;text-align:center}
+        .product-icon{font-size:2rem;margin-bottom:8px}
+        .product-name{font-weight:600;font-size:0.85rem}
+        .product-price{color:var(--s);font-weight:700}
+        .action-btn{background:var(--p);color:white;padding:12px 25px;border:none;border-radius:10px;font-weight:600;cursor:pointer}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>💰 Income Generator - Daily Revenue</h1>
+        <p>MAHA LAKSHMI HOLDINGS - [CEO]</p>
+    </div>
+    
+    <div class="container">
+        <div class="kpi">
+            <div class="kpi-card"><div class="kpi-icon" style="background:var(--s)"><i class="fas fa-money-bill"></i></div><div class="kpi-value">Rp 8.000.000</div><div class="kpi-label">Income Hari Ini</div></div>
+            <div class="kpi-card"><div class="kpi-icon" style="background:#166534"><i class="fas fa-check"></i></div><div class="kpi-value">Rp 8.000.000</div><div class="kpi-label">Sudah Bayar</div></div>
+            <div class="kpi-card"><div class="kpi-icon" style="background:var(--w)"><i class="fas fa-clock"></i></div><div class="kpi-value">Rp 0</div><div class="kpi-label">Pending</div></div>
+            <div class="kpi-card"><div class="kpi-icon" style="background:#8b5cf6"><i class="fas fa-bullseye"></i></div><div class="kpi-value">Rp 33.333.333</div><div class="kpi-label">Target Harian</div></div>
+            <div class="kpi-card"><div class="kpi-icon" style="background:var(--d)"><i class="fas fa-chart-line"></i></div><div class="kpi-value">24%</div><div class="kpi-label">Progress</div></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-title">📊 Progress Target Harian</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:24%;background:var(--s)">Rp 8.000.000 / Rp 33.333.333 (24%)</div></div>
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:#64748b">
+                <span>Generated: Rp 8.000.000</span><span>Target: Rp 33.333.333</span><span>Remaining: Rp 25.333.333</span>
+            </div>
+        </div>
+        
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title">✅ Deals Closed Hari Ini</div>
+                <div class="deal-card"><div><div style="font-weight:600">PT Maju Jaya</div><div style="font-size:0.85rem;color:#64748b">AI Chatbot License</div></div><div style="text-align:right"><div class="deal-amount">Rp 5.000.000</div><span class="status-paid">PAID</span></div></div>
+                <div class="deal-card"><div><div style="font-weight:600">CV Sejahtera Abadi</div><div style="font-size:0.85rem;color:#64748b">Landing Page Design</div></div><div style="text-align:right"><div class="deal-amount">Rp 3.000.000</div><span class="status-paid">PAID</span></div></div>
+            </div>
+            <div class="card">
+                <div class="card-title">🎯 Target Bulanan</div>
+                <div class="target-card"><div class="target-value">Rp 1.000.000.000</div><div>Bulan Ini</div></div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-title">🔥 Hot Leads Hari Ini</div>
+            <div class="lead-card"><div><div style="font-weight:600">PT Maju Mundur</div><div style="font-size:0.85rem;color:#64748b">ceo@majumundur.co.id | Business Consultation</div></div><div style="text-align:center"><div style="font-size:1.5rem;font-weight:700;color:#166534">95</div><div style="font-size:0.75rem;color:#64748b">Score</div></div></div>
+            <div class="lead-card"><div><div style="font-weight:600">CV Sejahtera Abadi</div><div style="font-size:0.85rem;color:#64748b">contact@sejahtera.co.id | Website Development</div></div><div style="text-align:center"><div style="font-size:1.5rem;font-weight:700;color:#15803d">90</div><div style="font-size:0.75rem;color:#64748b">Score</div></div></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-title">🛒 Products for Sale</div>
+            <div class="product-grid">
+                <div class="product-card"><div class="product-icon">🤖</div><div class="product-name">AI Chatbot</div><div class="product-price">Rp 5jt</div></div>
+                <div class="product-card"><div class="product-icon">💼</div><div class="product-name">CRM System</div><div class="product-price">Rp 3.5jt</div></div>
+                <div class="product-card"><div class="product-icon">🎨</div><div class="product-name">Landing Page</div><div class="product-price">Rp 3jt</div></div>
+                <div class="product-card"><div class="product-icon">🌐</div><div class="product-name">Website Dev</div><div class="product-price">Rp 10jt</div></div>
+                <div class="product-card"><div class="product-icon">📈</div><div class="product-name">SEO Package</div><div class="product-price">Rp 2jt</div></div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-title">⚡ Quick Actions</div>
+            <div style="display:flex;gap:15px;flex-wrap:wrap">
+                <button class="action-btn"><i class="fas fa-plus"></i> Input Deal Baru</button>
+                <button class="action-btn"><i class="fas fa-user-plus"></i> Tambah Lead</button>
+                <button class="action-btn"><i class="fas fa-envelope"></i> Kirim Proposal</button>
+            </div>
+        </div>
+    </div>
+<script>/**
+ * MAHA LAKSHMI - Biometric Authentication Guard
+ */
+(function() {
+    'use strict';
+    const SESSION_KEY = 'maha_lakshmi_session';
+    
+    function checkAuth() {
+        if (window.location.pathname.includes('biometric-auth.html')) return true;
+        const session = localStorage.getItem(SESSION_KEY);
+        if (!session) { window.location.href = 'biometric-auth.html'; return false; }
+        try {
+            const d = JSON.parse(session);
+            if (Date.now() - d.timestamp < 86400000) return true;
+            localStorage.removeItem(SESSION_KEY);
+        } catch(e) {}
+        window.location.href = 'biometric-auth.html';
+        return false;
+    }
+    window.biometricLogout = function() { localStorage.removeItem(SESSION_KEY); window.location.href = 'biometric-auth.html'; };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkAuth);
+    else setTimeout(checkAuth, 100);
+})();
+</script></body>
+</html>

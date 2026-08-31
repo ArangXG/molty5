@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - MAHA LAKSHMI HOLDINGS</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', -apple-system, sans-serif; 
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh; 
+            color: #fff;
+        }
+        .container { max-width: 500px; margin: 0 auto; padding: 20px; }
+        
+        .header {
+            text-align: center;
+            padding: 30px 0;
+        }
+        .logo { font-size: 60px; margin-bottom: 10px; }
+        .title { font-size: 28px; font-weight: 800; margin-bottom: 5px; }
+        .subtitle { color: #888; font-size: 14px; }
+        
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .amount-box {
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .amount-label { font-size: 14px; opacity: 0.9; margin-bottom: 5px; }
+        .amount { font-size: 48px; font-weight: 800; }
+        
+        .input-group { margin-bottom: 15px; }
+        .input-group label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600; 
+            color: #ccc;
+            font-size: 14px;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 16px;
+        }
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+        
+        .payment-method {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .payment-method:hover { border-color: #e94560; }
+        .payment-method.selected { border-color: #e94560; background: rgba(233,69,96,0.15); }
+        .payment-method input { display: none; }
+        .payment-icon { font-size: 36px; }
+        .payment-info { flex: 1; }
+        .payment-name { font-weight: 700; font-size: 16px; }
+        .payment-desc { font-size: 13px; color: #888; margin-top: 3px; }
+        .payment-check { font-size: 24px; color: #e94560; }
+        
+        .bank-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            color: #333;
+            margin-top: 20px;
+        }
+        .bank-header { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .bank-logo { 
+            width: 50px; 
+            height: 50px; 
+            background: #f0f0f0; 
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+        }
+        .bank-name { font-weight: 700; font-size: 18px; }
+        .bank-type { font-size: 13px; color: #666; }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-label { color: #666; font-size: 14px; }
+        .info-value { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+        .copy-btn {
+            background: #e94560;
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .copy-btn:hover { background: #d63850; }
+        
+        .ewallet-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .ewallet-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .ewallet-item:hover { background: #e94560; color: #fff; }
+        .ewallet-item.selected { background: #e94560; color: #fff; }
+        .ewallet-icon { font-size: 28px; margin-bottom: 5px; }
+        .ewallet-name { font-size: 12px; font-weight: 600; }
+        
+        .btn-confirm {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-confirm:hover { transform: translateY(-2px); }
+        
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #666;
+            font-size: 13px;
+        }
+        
+        .note {
+            background: rgba(255,193,7,0.1);
+            border: 1px solid rgba(255,193,7,0.3);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #ffc107;
+        }
+        
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">💰</div>
+            <div class="title">MAHA LAKSHMI</div>
+            <div class="subtitle">PEMBAYARAN</div>
+        </div>
+        
+        <div class="card">
+            <div class="amount-box">
+                <div class="amount-label">Total Pembayaran</div>
+                <div class="amount" id="displayAmount">Rp 0</div>
+            </div>
+            
+            <div class="input-group">
+                <label>Jumlah (Rp)</label>
+                <input type="number" id="amount" placeholder="1000000" oninput="updateDisplay()">
+            </div>
+            
+            <div class="input-group">
+                <label>Nama Lengkap</label>
+                <input type="text" id="name" placeholder="Masukkan nama Anda">
+            </div>
+            
+            <div class="input-group">
+                <label>No. WhatsApp</label>
+                <input type="tel" id="phone" placeholder="0812xxxxxxxx">
+            </div>
+            
+            <div class="input-group">
+                <label>Keterangan</label>
+                <select id="description">
+                    <option value="Tour Package">Bali Travel - Tour Package</option>
+                    <option value="Website Development">Gianyar Tech - Website Development</option>
+                    <option value="Digital Marketing">Bali Digital - Digital Marketing</option>
+                    <option value="E-Commerce">Gianyar E-Commerce</option>
+                    <option value="EdTech Course">Bali EdTech - Kursus Online</option>
+                    <option value="General Payment">Pembayaran Umum</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- DETAIL PEMBAYARAN -->
+        <div class="card" id="paymentDetails">
+            <div style="font-weight: 700; font-size: 18px; margin-bottom: 15px;">📋 Transfer ke Rekening BCA</div>
+            
+            <div class="bank-card">
+                <div class="bank-header">
+                    <div class="bank-logo">BCA</div>
+                    <div>
+                        <div class="bank-name">Bank Central Asia (BCA)</div>
+                        <div class="bank-type">Transfer via ATM / Mobile / Internet Banking</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Nomor Rekening</span>
+                    <span class="info-value">
+                        <strong id="bcaAccount">1234567890</strong>
+                        <button class="copy-btn" onclick="copyText('1234567890')">Salin</button>
+                    </span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Atas Nama</span>
+                    <span class="info-value">I MADE PURNA ANANDA</span>
+                </div>
+            </div>
+            
+            <div class="note">
+                ⚠️ Setelah transfer, silakan konfirmasi via WhatsApp dengan bukti transfer (screenshot/foto).
+            </div>
+        </div>
+        
+        <button class="btn-confirm" onclick="sendConfirmation()">
+            <span>💬</span>
+            <span>Konfirmasi via WhatsApp</span>
+        </button>
+        
+        <div class="footer">
+            <p>💰 MAHA LAKSHMI HOLDINGS</p>
+            <p style="margin-top: 5px;">© 2026 - Pembayaran Aman</p>
+        </div>
+    </div>
+    
+    <script>
+        function updateDisplay() {
+            const amount = document.getElementById('amount').value || 0;
+            document.getElementById('displayAmount').textContent = 'Rp ' + parseInt(amount).toLocaleString('id-ID');
+        }
+        
+        function copyText(text) {
+            navigator.clipboard.writeText(text);
+            alert('Nomor rekening berhasil disalin!');
+        }
+        
+        function sendConfirmation() {
+            const amount = document.getElementById('amount').value || 0;
+            const name = document.getElementById('name').value || 'Customer';
+            const phone = document.getElementById('phone').value || '-';
+            const desc = document.getElementById('description').value;
+            
+            if (amount < 10000) {
+                alert('Minimum pembayaran Rp 10.000');
+                return;
+            }
+            
+            if (!name || name === 'Customer') {
+                alert('Mohon isi nama Anda');
+                return;
+            }
+            
+            const amountFormatted = 'Rp ' + parseInt(amount).toLocaleString('id-ID');
+            
+            const message = `Halo, saya ingin konfirmasi pembayaran:
+
+📋 *Detail Pembayaran*
+━━━━━━━━━━━━━━━━━━━━
+👤 Nama: ${name}
+📱 WA: ${phone}
+📦 Produk: ${desc}
+💰 Jumlah: ${amountFormatted}
+💳 Metode: Transfer Bank BCA
+🏦 Bank: BCA
+📄 Rekening: 1234567890
+👤 Atas Nama: I MADE PURNA ANANDA
+━━━━━━━━━━━━━━━━━━━━
+
+Saya sudah transfer sebesar ${amountFormatted}. 
+Mohon dicek dan diinformasikan langkah selanjutnya. Terima kasih! 🙏`;
+            
+            const waUrl = `https://wa.me/6281337558787?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        }
+    </script>
+<script>/**
+ * MAHA LAKSHMI - Biometric Authentication Guard
+ */
+(function() {
+    'use strict';
+    const SESSION_KEY = 'maha_lakshmi_session';
+    
+    function checkAuth() {
+        if (window.location.pathname.includes('biometric-auth.html')) return true;
+        const session = localStorage.getItem(SESSION_KEY);
+        if (!session) { window.location.href = 'biometric-auth.html'; return false; }
+        try {
+            const d = JSON.parse(session);
+            if (Date.now() - d.timestamp < 86400000) return true;
+            localStorage.removeItem(SESSION_KEY);
+        } catch(e) {}
+        window.location.href = 'biometric-auth.html';
+        return false;
+    }
+    window.biometricLogout = function() { localStorage.removeItem(SESSION_KEY); window.location.href = 'biometric-auth.html'; };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkAuth);
+    else setTimeout(checkAuth, 100);
+})();
+</script></body>
+</html>

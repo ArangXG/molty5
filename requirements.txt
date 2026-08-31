@@ -5,3 +5,15 @@ eth-account>=0.13
 python-dotenv>=1.0
 aiofiles>=24.0
 aiohttp>=3.9
+
+# MAHA LAKSHMI AIOS v2.4.0 - Alpha Gaurangga Command Bridge
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+pydantic>=2.0.0
+
+# Autonomous Sales Agent
+requests>=2.32
+schedule>=1.2
+jinja2>=3.1
+markdown>=3.5
+rich>=13.7

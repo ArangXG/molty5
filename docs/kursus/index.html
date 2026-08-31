@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bali EdTech Center - Kursus Programming & Digital Skills</title>
+    <meta name="description" content="Bali EdTech Center - Kursus programming, digital marketing, dan skills online. Mentor profesional. Sertifikat. Garansi kerja!">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--primary:#6366f1;--primary-dark:#4f46e5;--success:#10b981;--dark:#0f172a;--gray:#64748b;--light:#eef2ff;--white:#fff}
+        body{font-family:'Inter',sans-serif;background:var(--white);color:var(--dark);line-height:1.6}
+        .container{max-width:1200px;margin:0 auto;padding:0 20px}
+        .btn{padding:14px 28px;border-radius:10px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .3s;cursor:pointer;border:none;font-size:1rem}
+        .btn-primary{background:var(--primary);color:var(--white)}.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+        .btn-success{background:var(--success);color:var(--white)}.btn-success:hover{transform:translateY(-2px)}
+        .btn-white{background:var(--white);color:var(--primary)}.btn-white:hover{background:var(--light)}
+        
+        .navbar{background:var(--white);padding:15px 0;position:fixed;width:100%;top:0;z-index:1000;box-shadow:0 2px 20px rgba(0,0,0,.08)}
+        .nav-content{display:flex;justify-content:space-between;align-items:center}
+        .logo{font-size:1.5rem;font-weight:800;color:var(--primary)}.logo span{color:var(--dark)}
+        .nav-links{display:flex;gap:30px;list-style:none}
+        .nav-links a{text-decoration:none;color:var(--gray);font-weight:500;transition:.3s}
+        .nav-links a:hover{color:var(--primary)}
+        
+        .hero{background:linear-gradient(135deg,#1e1b4b 0%,#312e81 100%);color:var(--white);padding:150px 0 100px;text-align:center}
+        .hero-content{max-width:800px;margin:0 auto}
+        .badge{background:rgba(99,102,241,.3);color:#a5b4fc;padding:8px 16px;border-radius:50px;font-size:.875rem;font-weight:500;display:inline-block;margin-bottom:20px}
+        .hero h1{font-size:3.5rem;font-weight:800;line-height:1.2;margin-bottom:20px}
+        .hero p{font-size:1.25rem;color:#a5b4fc;margin-bottom:30px}
+        .hero-btns{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+        .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:60px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1)}
+        .stat{text-align:center}
+        .stat-number{font-size:3rem;font-weight:800;color:var(--primary)}
+        .stat-label{color:#a5b4fc;font-size:.875rem;margin-top:5px}
+        
+        .section{padding:80px 0}
+        .section-alt{background:var(--light)}
+        .section-header{text-align:center;margin-bottom:50px}
+        .section-header h2{font-size:2.5rem;font-weight:700;margin-bottom:10px}
+        .section-header p{color:var(--gray);font-size:1.125rem}
+        
+        .courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+        .course-card{background:var(--white);border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);transition:.3s}
+        .course-card:hover{transform:translateY(-10px);box-shadow:0 20px 40px rgba(99,102,241,.2)}
+        .course-img{height:180px;background:linear-gradient(135deg,var(--primary),#818cf8);display:flex;align-items:center;justify-content:center;font-size:4rem}
+        .course-content{padding:25px}
+        .course-tag{background:var(--light);color:var(--primary);padding:5px 12px;border-radius:20px;font-size:.75rem;font-weight:600;display:inline-block;margin-bottom:10px}
+        .course-card h3{font-size:1.25rem;font-weight:600;margin-bottom:10px}
+        .course-card p{color:var(--gray);font-size:.9375rem;margin-bottom:15px}
+        .course-meta{display:flex;justify-content:space-between;align-items:center;padding-top:15px;border-top:1px solid #e2e8f0}
+        .course-price{font-size:1.5rem;font-weight:700;color:var(--primary)}
+        .course-price span{font-size:.875rem;color:var(--gray);text-decoration:line-through;margin-left:5px}
+        .course-info{color:var(--gray);font-size:.875rem}
+        
+        .mentors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+        .mentor-card{background:var(--white);padding:30px;border-radius:16px;text-align:center;transition:.3s}
+        .mentor-card:hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(0,0,0,.1)}
+        .mentor-avatar{width:100px;height:100px;background:linear-gradient(135deg,var(--primary),#818cf8);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:3rem;margin:0 auto 15px}
+        .mentor-card h4{font-size:1.125rem;font-weight:600;margin-bottom:5px}
+        .mentor-card p{color:var(--primary);font-size:.875rem;margin-bottom:10px}
+        .mentor-exp{color:var(--gray);font-size:.875rem}
+        
+        .benefits-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+        .benefit-card{background:var(--white);padding:30px;border-radius:16px;text-align:center;border:2px solid var(--light)}
+        .benefit-card:hover{border-color:var(--primary)}
+        .benefit-icon{width:70px;height:70px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--white);margin:0 auto 20px}
+        .benefit-card h4{font-size:1.125rem;font-weight:600;margin-bottom:8px}
+        .benefit-card p{color:var(--gray);font-size:.9375rem}
+        
+        .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+        .testimonial-card{background:var(--white);padding:30px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+        .testimonial-text{color:var(--gray);margin-bottom:20px;line-height:1.7;font-style:italic}
+        .testimonial-author{display:flex;align-items:center;gap:15px}
+        .testimonial-avatar{width:50px;height:50px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700}
+        .testimonial-info h5{font-size:1rem;margin-bottom:3px}
+        .testimonial-info p{color:var(--gray);font-size:.875rem}
+        
+        .cta{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--white);text-align:center;padding:100px 0}
+        .cta h2{font-size:2.5rem;font-weight:700;margin-bottom:15px}
+        .cta p{font-size:1.125rem;opacity:.9;margin-bottom:30px;max-width:600px;margin-left:auto;margin-right:auto}
+        
+        .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+        .contact-item{display:flex;align-items:center;gap:15px;margin-bottom:25px}
+        .contact-item i{width:50px;height:50px;background:var(--light);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:1.25rem}
+        .contact-item h4{font-size:1rem;margin-bottom:3px}
+        .contact-item p{color:var(--gray);font-size:.9375rem}
+        .contact-form{display:flex;flex-direction:column;gap:15px}
+        .contact-form input,.contact-form textarea,.contact-form select{padding:15px;border:1px solid #e2e8f0;border-radius:10px;font-family:inherit;font-size:1rem}
+        .contact-form textarea{min-height:150px;resize:vertical}
+        
+        .footer{background:var(--dark);color:var(--white);padding:60px 0 30px}
+        .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1200px;margin:0 auto 40px}
+        .footer-brand p{color:#94a3b8;margin-top:15px;line-height:1.7}
+        .footer h4{font-size:1rem;font-weight:600;margin-bottom:15px}
+        .footer ul{list-style:none}
+        .footer ul li{margin-bottom:10px}
+        .footer ul a{color:#94a3b8;text-decoration:none;transition:.3s}
+        .footer ul a:hover{color:var(--white)}
+        .footer-bottom{text-align:center;padding-top:30px;border-top:1px solid rgba(255,255,255,.1);color:#64748b;font-size:.875rem}
+        
+        .whatsapp-float{position:fixed;bottom:30px;right:30px;width:60px;height:60px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:1.75rem;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:999;text-decoration:none;transition:.3s}
+        .whatsapp-float:hover{transform:scale(1.1)}
+        
+        @media(max-width:768px){
+            .hero h1{font-size:2.25rem}
+            .hero-stats,.courses-grid,.mentors-grid,.benefits-grid,.testimonials-grid{grid-template-columns:1fr}
+            .nav-links{display:none}
+            .contact-grid{grid-template-columns:1fr}
+            .footer-grid{grid-template-columns:1fr}
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">Bali<span>EdTech</span></div>
+            <ul class="nav-links">
+                <li><a href="#courses">Kursus</a></li>
+                <li><a href="#mentors">Mentor</a></li>
+                <li><a href="#benefits">Keuntungan</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <a href="https://wa.me/6281337558787" class="btn btn-primary">
+                <i class="fab fa-whatsapp"></i> Konsultasi
+            </a>
+        </div>
+    </nav>
+    
+    <section class="hero">
+        <div class="container hero-content">
+            <span class="badge">🎓 EdTech #1 di Bali</span>
+            <h1>Upgrade Skill Digital Anda Bersama Mentor Profesional</h1>
+            <p>Kursus programming, digital marketing, dan skills digital dengan garansi kerja. Belajar dari ahlinya, praktisi industri.</p>
+            <div class="hero-btns">
+                <a href="#courses" class="btn btn-primary">
+                    <i class="fas fa-graduation-cap"></i> Mulai Belajar
+                </a>
+                <a href="#mentors" class="btn btn-white">
+                    <i class="fas fa-user-tie"></i> Kenali Mentor
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><div class="stat-number">2000+</div><div class="stat-label">Lulusan</div></div>
+                <div class="stat"><div class="stat-number">50+</div><div class="stat-label">Kursus</div></div>
+                <div class="stat"><div class="stat-number">95%</div><div class="stat-label">Dapat Kerja</div></div>
+                <div class="stat"><div class="stat-number">4.9</div><div class="stat-label">Rating</div></div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section" id="courses">
+        <div class="container">
+            <div class="section-header">
+                <h2>Kursus Populer</h2>
+                <p>Pilih kursus yang sesuai dengan passion dan career goal Anda</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-img">💻</div>
+                    <div class="course-content">
+                        <span class="course-tag">TERLARIS</span>
+                        <h3>Full-Stack Web Development</h3>
+                        <p>HTML, CSS, JavaScript, React, Node.js. Dari nol sampai bisa kerja.</p>
+                        <div class="course-meta">
+                            <div class="course-price">Rp 5.000.000 <span>Rp 8.000.000</span></div>
+                            <div class="course-info">📅 3 bulan<br>⏰ 20 jam/minggu</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img">📱</div>
+                    <div class="course-content">
+                        <span class="course-tag">HOT</span>
+                        <h3>Mobile App Development</h3>
+                        <p>Flutter & React Native. Buat aplikasi iOS & Android professional.</p>
+                        <div class="course-meta">
+                            <div class="course-price">Rp 6.000.000 <span>Rp 10.000.000</span></div>
+                            <div class="course-info">📅 4 bulan<br>⏰ 25 jam/minggu</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img">📊</div>
+                    <div class="course-content">
+                        <span class="course-tag">BARU</span>
+                        <h3>Digital Marketing Mastery</h3>
+                        <p>SEO, Google Ads, Facebook Ads, Content Marketing. Raih customers online.</p>
+                        <div class="course-meta">
+                            <div class="course-price">Rp 3.000.000 <span>Rp 5.000.000</span></div>
+                            <div class="course-info">📅 2 bulan<br>⏰ 15 jam/minggu</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section section-alt" id="mentors">
+        <div class="container">
+            <div class="section-header">
+                <h2>Mentor Kami</h2>
+                <p>Belajar dari praktisi yang sudah berpengalaman di industri</p>
+            </div>
+            <div class="mentors-grid">
+                <div class="mentor-card">
+                    <div class="mentor-avatar">👨‍💻</div>
+                    <h4>Made Sudiarta</h4>
+                    <p>Senior Developer</p>
+                    <div class="mentor-exp">10+ tahun experience<br>Ex Gojek, Tokopedia</div>
+                </div>
+                <div class="mentor-card">
+                    <div class="mentor-avatar">👩‍🎨</div>
+                    <h4>Ayu Wulandari</h4>
+                    <p>UI/UX Designer</p>
+                    <div class="mentor-exp">8+ tahun experience<br>Ex Traveloka, Tiket.com</div>
+                </div>
+                <div class="mentor-card">
+                    <div class="mentor-avatar">📈</div>
+                    <h4>Komang Darma</h4>
+                    <p>Digital Marketer</p>
+                    <div class="mentor-exp">7+ tahun experience<br>Ex Blibli, Lazada</div>
+                </div>
+                <div class="mentor-card">
+                    <div class="mentor-avatar">🤖</div>
+                    <h4>Wayan Adi</h4>
+                    <p>AI/ML Engineer</p>
+                    <div class="mentor-exp">5+ tahun experience<br>Data Scientist</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section" id="benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2>Kenapa Pilih Bali EdTech?</h2>
+                <p>Keuntungan belajar di EdTech center #1 di Bali</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-briefcase"></i></div>
+                    <h4>Garansi Kerja</h4>
+                    <p>95% lulusan langsung dapat kerja atau proyek dalam 3 bulan.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-certificate"></i></div>
+                    <h4>Sertifikat</h4>
+                    <p>Dapat sertifikat yang diakui industri dan bisa dipakai untuk melamar kerja.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-infinity"></i></div>
+                    <h4>Akses Seumur Hidup</h4>
+                    <p>Sekali daftar, akses kursus seumur hidup termasuk update materi.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-users"></i></div>
+                    <h4>Komunitas</h4>
+                    <p>Gabung komunitas alumni untuk networking dan机会 bisnis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2>Kata Lulusan Kami</h2>
+                <p>Testimoni dari alumni yang sudah sukses berkarir</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Dulu saya Guru Honor, sekarang jadi Full-Stack Developer di Bali. Gaji naik 5x lipat! Terima kasih Bali EdTech!"</div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">KS</div>
+                        <div class="testimonial-info"><h5>Kadek Sudiartini</h5><p>Frontend Developer, Pt. Digital Bali</p></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Kursus Digital Marketingnya lengkap banget. Sekarang saya freelance dengan income Rp 20jt+/bulan. Highly recommended!"</div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">WD</div>
+                        <div class="testimonial-info"><h5>Wayan Dharma</h5><p>Freelance Digital Marketer</p></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Mentornya sabar dan materials updated terus. Saya bisa bikin app dalam 4 bulan. Sekarang bikin startup sendiri!"</div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AP</div>
+                        <div class="testimonial-info"><h5>Ayu Pradnyani</h5><p>Mobile Developer, Startup Founder</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta">
+        <div class="container">
+            <h2>Siap Ganti Karir Anda?</h2>
+            <p>Konsultasi gratis dengan tim kami. Temukan kursus yang cocok untuk Anda.</p>
+            <a href="https://wa.me/6281337558787?text=Halo,%20saya%20tertarik%20belajar%20di%20Bali%20EdTech%20Center" class="btn btn-white">
+                <i class="fab fa-whatsapp"></i> Chat Sekarang
+            </a>
+        </div>
+    </section>
+    
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Hubungi Kami</h2>
+                <p>Tim kami siap membantu 24/7</p>
+            </div>
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div><h4>Alamat</h4><p>Jl. Ngurah Rai, Gianyar, Bali</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div><h4>Telepon</h4><p>+62 813 3755 8787</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div><h4>Email</h4><p>hello@baliedu.id</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div><h4>WhatsApp</h4><p>+62 813 3755 8787</p></div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Nama Lengkap" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="tel" placeholder="WhatsApp" required>
+                    <select required>
+                        <option value="">Pilih Minat</option>
+                        <option value="web">Web Development</option>
+                        <option value="mobile">Mobile Development</option>
+                        <option value="marketing">Digital Marketing</option>
+                        <option value="design">UI/UX Design</option>
+                        <option value="ai">AI & Data Science</option>
+                    </select>
+                    <textarea placeholder="Ceritakan tentang diri Anda dan goal karir"></textarea>
+                    <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+                        <i class="fas fa-paper-plane"></i> Kirim & Konsultasi
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">Bali<span>EdTech</span></div>
+                    <p>EdTech center #1 di Bali. Upgrade skill digital Anda dengan mentor profesional dan garansi kerja.</p>
+                </div>
+                <div>
+                    <h4>Kursus</h4>
+                    <ul>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">Mobile Development</a></li>
+                        <li><a href="#">Digital Marketing</a></li>
+                        <li><a href="#">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Perusahaan</h4>
+                    <ul>
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Mentor</a></li>
+                        <li><a href="#">Testimoni</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Ikuti Kami</h4>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                        <li><a href="#"><i class="fab fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Bali EdTech Center. Bagian dari MAHA LAKSHMI HOLDINGS.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <a href="https://wa.me/6281337558787" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+<script>/**
+ * MAHA LAKSHMI - Biometric Authentication Guard
+ */
+(function() {
+    'use strict';
+    const SESSION_KEY = 'maha_lakshmi_session';
+    
+    function checkAuth() {
+        if (window.location.pathname.includes('biometric-auth.html')) return true;
+        const session = localStorage.getItem(SESSION_KEY);
+        if (!session) { window.location.href = 'biometric-auth.html'; return false; }
+        try {
+            const d = JSON.parse(session);
+            if (Date.now() - d.timestamp < 86400000) return true;
+            localStorage.removeItem(SESSION_KEY);
+        } catch(e) {}
+        window.location.href = 'biometric-auth.html';
+        return false;
+    }
+    window.biometricLogout = function() { localStorage.removeItem(SESSION_KEY); window.location.href = 'biometric-auth.html'; };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkAuth);
+    else setTimeout(checkAuth, 100);
+})();
+</script></body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gianyar Finance Tech - Fintech Solutions untuk UMKM Bali</title>
+    <meta name="description" content="Gianyar Finance Tech - Fintech solutions untuk UMKM Bali. Payment gateway, digital wallet, invoice automation, dan financial analytics.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--primary:#059669;--primary-dark:#047857;--success:#10b981;--dark:#0f172a;--gray:#64748b;--light:#ecfdf5;--white:#fff}
+        body{font-family:'Inter',sans-serif;background:var(--white);color:var(--dark);line-height:1.6}
+        .container{max-width:1200px;margin:0 auto;padding:0 20px}
+        .btn{padding:14px 28px;border-radius:10px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .3s;cursor:pointer;border:none;font-size:1rem}
+        .btn-primary{background:var(--primary);color:var(--white)}.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+        .btn-success{background:var(--success);color:var(--white)}.btn-success:hover{transform:translateY(-2px)}
+        .btn-white{background:var(--white);color:var(--primary)}.btn-white:hover{background:var(--light)}
+        
+        .navbar{background:var(--white);padding:15px 0;position:fixed;width:100%;top:0;z-index:1000;box-shadow:0 2px 20px rgba(0,0,0,.08)}
+        .nav-content{display:flex;justify-content:space-between;align-items:center}
+        .logo{font-size:1.5rem;font-weight:800;color:var(--primary)}.logo span{color:var(--dark)}
+        .nav-links{display:flex;gap:30px;list-style:none}
+        .nav-links a{text-decoration:none;color:var(--gray);font-weight:500;transition:.3s}
+        .nav-links a:hover{color:var(--primary)}
+        
+        .hero{background:linear-gradient(135deg,#064e3b 0%,#065f46 100%);color:var(--white);padding:150px 0 100px;text-align:center}
+        .hero-content{max-width:800px;margin:0 auto}
+        .badge{background:rgba(5,150,105,.3);color:#6ee7b7;padding:8px 16px;border-radius:50px;font-size:.875rem;font-weight:500;display:inline-block;margin-bottom:20px}
+        .hero h1{font-size:3.5rem;font-weight:800;line-height:1.2;margin-bottom:20px}
+        .hero p{font-size:1.25rem;color:#a7f3d0;margin-bottom:30px}
+        .hero-btns{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+        .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:60px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1)}
+        .stat{text-align:center}
+        .stat-number{font-size:3rem;font-weight:800;color:#34d399}
+        .stat-label{color:#a7f3d0;font-size:.875rem;margin-top:5px}
+        
+        .section{padding:80px 0}
+        .section-alt{background:var(--light)}
+        .section-header{text-align:center;margin-bottom:50px}
+        .section-header h2{font-size:2.5rem;font-weight:700;margin-bottom:10px}
+        .section-header p{color:var(--gray);font-size:1.125rem}
+        
+        .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+        .product-card{background:var(--white);padding:35px;border-radius:20px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.08);transition:.3s;border:2px solid transparent}
+        .product-card:hover{border-color:var(--primary);transform:translateY(-5px)}
+        .product-icon{width:80px;height:80px;background:linear-gradient(135deg,var(--primary),#34d399);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin:0 auto 20px}
+        .product-card h3{font-size:1.25rem;font-weight:600;margin-bottom:10px}
+        .product-card p{color:var(--gray);font-size:.9375rem;margin-bottom:20px}
+        .product-price{font-size:1.5rem;font-weight:700;color:var(--primary)}
+        .product-price span{font-size:.875rem;color:var(--gray);font-weight:400}
+        
+        .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+        .feature-card{background:var(--white);padding:30px;border-radius:16px;text-align:center;border:2px solid var(--light)}
+        .feature-card:hover{border-color:var(--primary)}
+        .feature-icon{width:60px;height:60px;background:var(--light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--primary);margin:0 auto 15px}
+        .feature-card h4{font-size:1.125rem;font-weight:600;margin-bottom:8px}
+        .feature-card p{color:var(--gray);font-size:.9375rem}
+        
+        .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+        .pricing-card{background:var(--white);padding:40px;border-radius:20px;text-align:center;border:2px solid var(--light);transition:.3s}
+        .pricing-card:hover{border-color:var(--primary);transform:translateY(-5px)}
+        .pricing-card.popular{border-color:var(--primary);background:var(--light)}
+        .pricing-card.popular::before{content:'TERLARIS';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--primary);color:var(--white);padding:5px 20px;border-radius:20px;font-size:.75rem;font-weight:600}
+        .pricing-card{position:relative}
+        .pricing-card h3{font-size:1.5rem;margin-bottom:5px}
+        .pricing-card .subtitle{color:var(--gray);font-size:.875rem;margin-bottom:20px}
+        .pricing-card .price{font-size:2.5rem;font-weight:800;color:var(--primary);margin:20px 0}
+        .pricing-card .price span{font-size:1rem;color:var(--gray);font-weight:400}
+        .pricing-card ul{list-style:none;text-align:left;margin:20px 0}
+        .pricing-card ul li{padding:10px 0;border-bottom:1px solid #e2e8f0}
+        .pricing-card ul li i{color:var(--success);margin-right:10px}
+        
+        .security{background:var(--dark);color:var(--white)}
+        .security-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+        .security-item{padding:30px}
+        .security-icon{font-size:3rem;margin-bottom:15px}
+        .security-item h4{font-size:1.125rem;font-weight:600;margin-bottom:8px}
+        .security-item p{color:#94a3b8;font-size:.9375rem}
+        
+        .cta{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--white);text-align:center;padding:100px 0}
+        .cta h2{font-size:2.5rem;font-weight:700;margin-bottom:15px}
+        .cta p{font-size:1.125rem;opacity:.9;margin-bottom:30px;max-width:600px;margin-left:auto;margin-right:auto}
+        
+        .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+        .contact-item{display:flex;align-items:center;gap:15px;margin-bottom:25px}
+        .contact-item i{width:50px;height:50px;background:var(--light);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:1.25rem}
+        .contact-item h4{font-size:1rem;margin-bottom:3px}
+        .contact-item p{color:var(--gray);font-size:.9375rem}
+        .contact-form{display:flex;flex-direction:column;gap:15px}
+        .contact-form input,.contact-form textarea,.contact-form select{padding:15px;border:1px solid #e2e8f0;border-radius:10px;font-family:inherit;font-size:1rem}
+        .contact-form textarea{min-height:150px;resize:vertical}
+        
+        .footer{background:var(--dark);color:var(--white);padding:60px 0 30px}
+        .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1200px;margin:0 auto 40px}
+        .footer-brand p{color:#94a3b8;margin-top:15px;line-height:1.7}
+        .footer h4{font-size:1rem;font-weight:600;margin-bottom:15px}
+        .footer ul{list-style:none}
+        .footer ul li{margin-bottom:10px}
+        .footer ul a{color:#94a3b8;text-decoration:none;transition:.3s}
+        .footer ul a:hover{color:var(--white)}
+        .footer-bottom{text-align:center;padding-top:30px;border-top:1px solid rgba(255,255,255,.1);color:#64748b;font-size:.875rem}
+        
+        .whatsapp-float{position:fixed;bottom:30px;right:30px;width:60px;height:60px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:1.75rem;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:999;text-decoration:none;transition:.3s}
+        .whatsapp-float:hover{transform:scale(1.1)}
+        
+        @media(max-width:768px){
+            .hero h1{font-size:2.25rem}
+            .hero-stats,.products-grid,.features-grid,.pricing-grid,.security-grid{grid-template-columns:1fr}
+            .nav-links{display:none}
+            .contact-grid{grid-template-columns:1fr}
+            .footer-grid{grid-template-columns:1fr}
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">Gianyar<span>Finance</span></div>
+            <ul class="nav-links">
+                <li><a href="#products">Produk</a></li>
+                <li><a href="#pricing">Harga</a></li>
+                <li><a href="#security">Keamanan</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <a href="https://wa.me/6281337558787" class="btn btn-primary">
+                <i class="fab fa-whatsapp"></i> Konsultasi
+            </a>
+        </div>
+    </nav>
+    
+    <section class="hero">
+        <div class="container hero-content">
+            <span class="badge">💰 Fintech Terpercaya di Bali</span>
+            <h1>Solusi Fintech untuk UMKM Gianyar dan Bali</h1>
+            <p>Permudah transaksi bisnis Anda dengan payment gateway, digital wallet, dan financial analytics dalam satu platform.</p>
+            <div class="hero-btns">
+                <a href="#products" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i> Lihat Produk
+                </a>
+                <a href="#pricing" class="btn btn-white">
+                    <i class="fas fa-tag"></i> Lihat Harga
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><div class="stat-number">500+</div><div class="stat-label">UMKM Aktif</div></div>
+                <div class="stat"><div class="stat-number">1M+</div><div class="stat-label">Transaksi</div></div>
+                <div class="stat"><div class="stat-number">99.9%</div><div class="stat-label">Uptime</div></div>
+                <div class="stat"><div class="stat-number">24/7</div><div class="stat-label">Support</div></div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Produk Fintech Kami</h2>
+                <p>Solusi lengkap untuk kebutuhan finansial bisnis Anda</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">💳</div>
+                    <h3>Payment Gateway</h3>
+                    <p>Terima pembayaran dari mana saja: Credit Card, VA, e-Wallet, QRIS.</p>
+                    <div class="product-price">2.5% <span>/ transaksi</span></div>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">👛</div>
+                    <h3>Digital Wallet</h3>
+                    <p>Ciptakan wallet brand Anda sendiri dengan fitur lengkap dan mudah terintegrasi.</p>
+                    <div class="product-price">Rp 500rb <span>/ bulan</span></div>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">📄</div>
+                    <h3>Invoice Automation</h3>
+                    <p>Generate invoice otomatis, kirim reminder, dan lacak pembayaran dengan mudah.</p>
+                    <div class="product-price">Rp 200rb <span>/ bulan</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2>Fitur Unggulan</h2>
+                <p>Semua yang Anda butuhkan untuk mengelola keuangan bisnis</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h4>Financial Analytics</h4>
+                    <p>Lihat laporan keuangan real-time dengan dashboard yang mudah dipahami.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-link"></i></div>
+                    <h4>API Integration</h4>
+                    <p>Integrasi mudah dengan website, app, atau sistem POS Anda.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                    <h4>Auto Reminder</h4>
+                    <p>Pengingat pembayaran otomatis via WhatsApp, SMS, dan email.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-file-invoice"></i></div>
+                    <h4>Auto Reporting</h4>
+                    <p>Laporan otomatis harian, mingguan, bulanan langsung ke email Anda.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>PCI-DSS Compliant</h4>
+                    <p>Keamanan data kartu dengan standar internasional.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h4>Priority Support</h4>
+                    <p>Tim support siap membantu 24/7 via WhatsApp dan telepon.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Paket Harga</h2>
+                <p>Pilih paket yang sesuai dengan kebutuhan bisnis Anda</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <p class="subtitle">Untuk bisnis kecil</p>
+                    <div class="price">Rp 300rb <span>/ bulan</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Payment Gateway</li>
+                        <li><i class="fas fa-check"></i> 100 transaksi/bulan</li>
+                        <li><i class="fas fa-check"></i> Invoice 50/bulan</li>
+                        <li><i class="fas fa-check"></i> Basic Dashboard</li>
+                        <li><i class="fas fa-check"></i> Email Support</li>
+                    </ul>
+                    <a href="https://wa.me/6281337558787" class="btn btn-primary" style="width:100%;justify-content:center">Pilih Paket</a>
+                </div>
+                <div class="pricing-card popular">
+                    <h3>Professional</h3>
+                    <p class="subtitle">Untuk bisnis berkembang</p>
+                    <div class="price">Rp 750rb <span>/ bulan</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Payment Gateway</li>
+                        <li><i class="fas fa-check"></i> 1000 transaksi/bulan</li>
+                        <li><i class="fas fa-check"></i> Invoice unlimited</li>
+                        <li><i class="fas fa-check"></i> Advanced Dashboard</li>
+                        <li><i class="fas fa-check"></i> API Access</li>
+                        <li><i class="fas fa-check"></i> Priority Support</li>
+                    </ul>
+                    <a href="https://wa.me/6281337558787" class="btn btn-success" style="width:100%;justify-content:center">Pilih Paket</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <p class="subtitle">Untuk enterprise</p>
+                    <div class="price">Rp 2jt <span>/ bulan</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Everything in Pro</li>
+                        <li><i class="fas fa-check"></i> Unlimited transactions</li>
+                        <li><i class="fas fa-check"></i> Custom Integration</li>
+                        <li><i class="fas fa-check"></i> Dedicated Account Manager</li>
+                        <li><i class="fas fa-check"></i> SLA 99.99%</li>
+                        <li><i class="fas fa-check"></i> 24/7 Phone Support</li>
+                    </ul>
+                    <a href="https://wa.me/6281337558787" class="btn btn-primary" style="width:100%;justify-content:center">Hubungi Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section security" id="security">
+        <div class="container">
+            <div class="section-header">
+                <h2>Keamanan Terjamin</h2>
+                <p>Standar keamanan tertinggi untuk melindungi data Anda</p>
+            </div>
+            <div class="security-grid">
+                <div class="security-item">
+                    <div class="security-icon">🔒</div>
+                    <h4>256-bit SSL</h4>
+                    <p>Enkripsi data dengan standar bank</p>
+                </div>
+                <div class="security-item">
+                    <div class="security-icon">🛡️</div>
+                    <h4>PCI-DSS</h4>
+                    <p>Sertifikasi payment card industry</p>
+                </div>
+                <div class="security-item">
+                    <div class="security-icon">✅</div>
+                    <h4>ISO 27001</h4>
+                    <p>Standar manajemen keamanan info</p>
+                </div>
+                <div class="security-item">
+                    <div class="security-icon">🔐</div>
+                    <h4>2FA Auth</h4>
+                    <p>Otentikasi dua faktor untuk akun</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta">
+        <div class="container">
+            <h2>Siap Upgrade Bisnis Anda?</h2>
+            <p>Konsultasi gratis dengan tim kami. Temukan solusi fintech yang tepat untuk bisnis Anda.</p>
+            <a href="https://wa.me/6281337558787?text=Halo,%20saya%20tertarik%20dengan%20jasa%20fintech%20dari%20Gianyar%20Finance%20Tech" class="btn btn-white">
+                <i class="fab fa-whatsapp"></i> Chat Sekarang
+            </a>
+        </div>
+    </section>
+    
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Hubungi Kami</h2>
+                <p>Tim kami siap membantu 24/7</p>
+            </div>
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div><h4>Alamat</h4><p>Jl. Mayor Widoyo, Gianyar, Bali</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div><h4>Telepon</h4><p>+62 813 3755 8787</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div><h4>Email</h4><p>info@gianyarfinance.id</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div><h4>WhatsApp</h4><p>+62 813 3755 8787</p></div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Nama Bisnis" required>
+                    <input type="number" placeholder="Volume Transaksi/Bulan" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="tel" placeholder="WhatsApp" required>
+                    <select required>
+                        <option value="">Produk yang Diminati</option>
+                        <option value="payment">Payment Gateway</option>
+                        <option value="wallet">Digital Wallet</option>
+                        <option value="invoice">Invoice Automation</option>
+                        <option value="full">Paket Lengkap</option>
+                    </select>
+                    <textarea placeholder="Ceritakan tentang bisnis Anda"></textarea>
+                    <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+                        <i class="fas fa-paper-plane"></i> Kirim & Konsultasi
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">Gianyar<span>Finance</span></div>
+                    <p>Fintech solutions untuk UMKM Gianyar dan Bali. Permudah transaksi dan kelola keuangan bisnis dengan mudah.</p>
+                </div>
+                <div>
+                    <h4>Produk</h4>
+                    <ul>
+                        <li><a href="#">Payment Gateway</a></li>
+                        <li><a href="#">Digital Wallet</a></li>
+                        <li><a href="#">Invoice Automation</a></li>
+                        <li><a href="#">Financial Analytics</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Perusahaan</h4>
+                    <ul>
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Karir</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Ikuti Kami</h4>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Gianyar Finance Tech. Bagian dari MAHA LAKSHMI HOLDINGS.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <a href="https://wa.me/6281337558787" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+<script>/**
+ * MAHA LAKSHMI - Biometric Authentication Guard
+ */
+(function() {
+    'use strict';
+    const SESSION_KEY = 'maha_lakshmi_session';
+    
+    function checkAuth() {
+        if (window.location.pathname.includes('biometric-auth.html')) return true;
+        const session = localStorage.getItem(SESSION_KEY);
+        if (!session) { window.location.href = 'biometric-auth.html'; return false; }
+        try {
+            const d = JSON.parse(session);
+            if (Date.now() - d.timestamp < 86400000) return true;
+            localStorage.removeItem(SESSION_KEY);
+        } catch(e) {}
+        window.location.href = 'biometric-auth.html';
+        return false;
+    }
+    window.biometricLogout = function() { localStorage.removeItem(SESSION_KEY); window.location.href = 'biometric-auth.html'; };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkAuth);
+    else setTimeout(checkAuth, 100);
+})();
+</script></body>
+</html>

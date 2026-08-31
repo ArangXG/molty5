@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Digital Sales 24/7 - MAHA AIOS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--p:#1a5f5a;--pd:#0d3d3a;--s:#22c55e;--w:#f59e0b;--d:#ef4444}
+        body{font-family:'Nunito',sans-serif;background:#f5f7fa}
+        .header{background:linear-gradient(135deg,var(--p),var(--pd));color:white;padding:25px 30px;text-align:center}
+        .header h1{font-size:1.8rem;margin-bottom:5px}
+        .container{max-width:1600px;margin:0 auto;padding:25px}
+        .kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-bottom:25px}
+        .kpi-card{background:white;border-radius:15px;padding:20px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.05)}
+        .kpi-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 12px;color:white}
+        .kpi-value{font-size:1.8rem;font-weight:700;color:var(--p)}
+        .kpi-label{color:#64748b;font-size:0.85rem;margin-top:5px}
+        .card{background:white;border-radius:15px;padding:25px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.05)}
+        .card-title{font-size:1.1rem;font-weight:700;color:#1e293b;margin-bottom:15px}
+        .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+        .country-card{background:#f8fafc;border-radius:12px;padding:15px;display:flex;align-items:center;gap:15px}
+        .country-flag{font-size:2rem}
+        .country-info{flex:1}
+        .country-name{font-weight:600;color:#1e293b}
+        .country-region{font-size:0.8rem;color:#64748b}
+        .country-sales{text-align:right}
+        .sales-count{font-size:1.3rem;font-weight:700;color:var(--s)}
+        .sales-usd{font-size:0.8rem;color:#64748b}
+        .product-card{background:#f8fafc;border-radius:12px;padding:15px;text-align:center;margin-bottom:10px}
+        .product-icon{font-size:2rem;margin-bottom:8px}
+        .product-name{font-weight:600;font-size:0.85rem;color:#1e293b}
+        .product-sales{color:var(--s);font-weight:700}
+        .agent-badge{background:var(--p);color:white;padding:3px 10px;border-radius:10px;font-size:0.75rem}
+        .region-badge{padding:4px 10px;border-radius:20px;font-size:0.75rem;font-weight:600}
+        .asia{background:#fef3c7;color:#92400e}
+        .europe{background:#dbeafe;color:#1e40af}
+        .americas{background:#dcfce7;color:#166534}
+        .middle-east{background:#fce7f3;color:#9d174d}
+        .africa{background:#fef9c3;color:#854d0e}
+        .oceania{background:#e0e7ff;color:#3730a3}
+        .live-dot{width:8px;height:8px;background:var(--s);border-radius:50%;display:inline-block;margin-right:5px;animation:pulse 2s infinite}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌍 Global Digital Sales 24/7</h1>
+        <p>MAHA LAKSHMI HOLDINGS - [CEO]</p>
+        <p style="margin-top:10px"><span class="live-dot"></span><span id="clock"></span></p>
+    </div>
+    <div class="container">
+        <div class="kpi">
+            <div class="kpi-card"><div class="kpi-icon" style="background:var(--s)"><i class="fas fa-globe"></i></div><div class="kpi-value">42</div><div class="kpi-label">Countries</div></div>
+            <div class="kpi-card"><div class="kpi-icon" style="background:#8b5cf6"><i class="fas fa-robot"></i></div><div class="kpi-value">42</div><div class="kpi-label">AI Agents</div></div>
+            <div class="kpi-card"><div class="kpi-icon" style="background:var(--w)"><i class="fas fa-shopping-cart"></i></div><div class="kpi-value">500+</div><div class="kpi-label">Sales Today</div></div>
+            <div class="kpi-card"><div class="kpi-icon" style="background:var(--p)"><i class="fas fa-dollar-sign"></i></div><div class="kpi-value">$<span id="totalUSD">25,000</span></div><div class="kpi-label">Revenue USD</div></div>
+            <div class="kpi-card"><div class="kpi-icon" style="background:var(--d)"><i class="fas fa-coins"></i></div><div class="kpi-value">Rp <span id="totalIDR">387M</span></div><div class="kpi-label">Revenue IDR</div></div>
+        </div>
+        <div class="grid-3">
+            <div class="card"><div class="card-title">🔥 Top Products</div>
+                <div class="product-card"><div class="product-icon">🎮</div><div class="product-name">Google Play Gift Card</div><div class="product-sales">$2,500</div></div>
+                <div class="product-card"><div class="product-icon">🔐</div><div class="product-name">NordVPN 1 Year</div><div class="product-sales">$2,200</div></div>
+                <div class="product-card"><div class="product-icon">💳</div><div class="product-name">Steam Wallet</div><div class="product-sales">$1,800</div></div>
+                <div class="product-card"><div class="product-icon">📺</div><div class="product-name">Netflix Gift Card</div><div class="product-sales">$1,500</div></div>
+                <div class="product-card"><div class="product-icon">⚡</div><div class="product-name">PLN Token</div><div class="product-sales">$1,200</div></div>
+            </div>
+            <div class="card"><div class="card-title">🏆 Top Countries</div>
+                <div style="padding:8px 0;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:10px"><span>🇺🇸</span><div style="flex:1;font-weight:600">United States</div><div style="font-weight:700;color:var(--s)">$4,500</div></div>
+                <div style="padding:8px 0;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:10px"><span>🇮🇩</span><div style="flex:1;font-weight:600">Indonesia</div><div style="font-weight:700;color:var(--s)">$3,800</div></div>
+                <div style="padding:8px 0;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:10px"><span>🇬🇧</span><div style="flex:1;font-weight:600">United Kingdom</div><div style="font-weight:700;color:var(--s)">$3,200</div></div>
+                <div style="padding:8px 0;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:10px"><span>🇩🇪</span><div style="flex:1;font-weight:600">Germany</div><div style="font-weight:700;color:var(--s)">$2,800</div></div>
+                <div style="padding:8px 0;display:flex;align-items:center;gap:10px"><span>🇸🇬</span><div style="flex:1;font-weight:600">Singapore</div><div style="font-weight:700;color:var(--s)">$2,500</div></div>
+            </div>
+            <div class="card"><div class="card-title">🌍 Sales by Region</div>
+                <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between"><span class="region-badge asia">Asia</span><div><strong>$12,500</strong> <span style="color:#64748b;font-size:0.8rem">15 countries</span></div></div>
+                <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between"><span class="region-badge americas">Americas</span><div><strong>$8,500</strong> <span style="color:#64748b;font-size:0.8rem">8 countries</span></div></div>
+                <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between"><span class="region-badge europe">Europe</span><div><strong>$7,800</strong> <span style="color:#64748b;font-size:0.8rem">10 countries</span></div></div>
+                <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between"><span class="region-badge middle-east">Middle East</span><div><strong>$4,200</strong> <span style="color:#64748b;font-size:0.8rem">4 countries</span></div></div>
+                <div style="padding:10px 0;display:flex;justify-content:space-between"><span class="region-badge africa">Africa</span><div><strong>$1,500</strong> <span style="color:#64748b;font-size:0.8rem">3 countries</span></div></div>
+            </div>
+        </div>
+        <div class="card"><div class="card-title">🌐 All Countries (42 Countries - 24/7 AI Agents)</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:15px">
+                <div class="country-card"><span class="country-flag">🇮🇩</span><div class="country-info"><div class="country-name">Indonesia</div><div class="country-region">Asia <span class="agent-badge">Aiko</span></div></div><div class="country-sales"><div class="sales-count">280</div><div class="sales-usd">$3,800</div></div></div>
+                <div class="country-card"><span class="country-flag">🇺🇸</span><div class="country-info"><div class="country-name">United States</div><div class="country-region">Americas <span class="agent-badge">Alex</span></div></div><div class="country-sales"><div class="sales-count">320</div><div class="sales-usd">$4,500</div></div></div>
+                <div class="country-card"><span class="country-flag">🇬🇧</span><div class="country-info"><div class="country-name">United Kingdom</div><div class="country-region">Europe <span class="agent-badge">Hans</span></div></div><div class="country-sales"><div class="sales-count">250</div><div class="sales-usd">$3,200</div></div></div>
+                <div class="country-card"><span class="country-flag">🇩🇪</span><div class="country-info"><div class="country-name">Germany</div><div class="country-region">Europe <span class="agent-badge">Marie</span></div></div><div class="country-sales"><div class="sales-count">220</div><div class="sales-usd">$2,800</div></div></div>
+                <div class="country-card"><span class="country-flag">🇸🇬</span><div class="country-info"><div class="country-name">Singapore</div><div class="country-region">Asia <span class="agent-badge">Yuki</span></div></div><div class="country-sales"><div class="sales-count">200</div><div class="sales-usd">$2,500</div></div></div>
+                <div class="country-card"><span class="country-flag">🇯🇵</span><div class="country-info"><div class="country-name">Japan</div><div class="country-region">Asia <span class="agent-badge">Chen</span></div></div><div class="country-sales"><div class="sales-count">190</div><div class="sales-usd">$2,400</div></div></div>
+                <div class="country-card"><span class="country-flag">🇰🇷</span><div class="country-info"><div class="country-name">South Korea</div><div class="country-region">Asia <span class="agent-badge">Wei</span></div></div><div class="country-sales"><div class="sales-count">180</div><div class="sales-usd">$2,300</div></div></div>
+                <div class="country-card"><span class="country-flag">🇦🇺</span><div class="country-info"><div class="country-name">Australia</div><div class="country-region">Oceania <span class="agent-badge">Mia</span></div></div><div class="country-sales"><div class="sales-count">170</div><div class="sales-usd">$2,200</div></div></div>
+                <div class="country-card"><span class="country-flag">🇲🇾</span><div class="country-info"><div class="country-name">Malaysia</div><div class="country-region">Asia <span class="agent-badge">Siti</span></div></div><div class="country-sales"><div class="sales-count">160</div><div class="sales-usd">$2,100</div></div></div>
+                <div class="country-card"><span class="country-flag">🇹🇭</span><div class="country-info"><div class="country-name">Thailand</div><div class="country-region">Asia <span class="agent-badge">Budi</span></div></div><div class="country-sales"><div class="sales-count">150</div><div class="sales-usd">$1,900</div></div></div>
+                <div class="country-card"><span class="country-flag">🇦🇪</span><div class="country-info"><div class="country-name">UAE</div><div class="country-region">Middle East <span class="agent-badge">Omar</span></div></div><div class="country-sales"><div class="sales-count">140</div><div class="sales-usd">$1,800</div></div></div>
+                <div class="country-card"><span class="country-flag">🇫🇷</span><div class="country-info"><div class="country-name">France</div><div class="country-region">Europe <span class="agent-badge">Pierre</span></div></div><div class="country-sales"><div class="sales-count">130</div><div class="sales-usd">$1,700</div></div></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function updateClock(){document.getElementById('clock').textContent=new Date().toLocaleString('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' WIB'}
+        setInterval(updateClock,1000);updateClock();
+    </script>
+<script>/**
+ * MAHA LAKSHMI - Biometric Authentication Guard
+ */
+(function() {
+    'use strict';
+    const SESSION_KEY = 'maha_lakshmi_session';
+    
+    function checkAuth() {
+        if (window.location.pathname.includes('biometric-auth.html')) return true;
+        const session = localStorage.getItem(SESSION_KEY);
+        if (!session) { window.location.href = 'biometric-auth.html'; return false; }
+        try {
+            const d = JSON.parse(session);
+            if (Date.now() - d.timestamp < 86400000) return true;
+            localStorage.removeItem(SESSION_KEY);
+        } catch(e) {}
+        window.location.href = 'biometric-auth.html';
+        return false;
+    }
+    window.biometricLogout = function() { localStorage.removeItem(SESSION_KEY); window.location.href = 'biometric-auth.html'; };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkAuth);
+    else setTimeout(checkAuth, 100);
+})();
+</script></body>
+</html>

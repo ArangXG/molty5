@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "version": "2.0.0",
+    "created": "2026-07-25",
+    "last_updated": "2026-07-25T08:27:00+08:00",
+    "total_entries": 0,
+    "total_revenue_all_time": 0.0,
+    "note": "Fresh start 2026-07-25. All previous data cleared. 100% CEO share to USDT TRC20."
+  },
+  "daily_revenue": {},
+  "monthly_summary": {
+    "2026-07": {
+      "total_revenue": 0.0,
+      "days_recorded": 0,
+      "daily_average": 0.0,
+      "highest_day": null,
+      "lowest_day": null,
+      "by_company": {},
+      "by_source": {},
+      "by_currency": {
+        "IDR": 0,
+        "USD": 0,
+        "EUR": 0
+      }
+    }
+  },
+  "company_daily": {
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {},
+    "5": {},
+    "6": {},
+    "7": {},
+    "8": {},
+    "9": {},
+    "10": {}
+  },
+  "sources_daily": {
+    "website": {},
+    "marketplace": {},
+    "payment_gateway": {},
+    "direct_transfer": {},
+    "whatsapp": {},
+    "offline": {}
+  },
+  "transactions": [],
+  "pending_entries": [],
+  "removed_entries": [
+    {
+      "id": "ALL_PREVIOUS_DATA",
+      "reason": "Removed 2026-07-25: fresh start reset",
+      "action": "CLEARED_FOR_FRESH_START"
+    }
+  ]
+}

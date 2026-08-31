@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Products Store - MAHA LAKSHMI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E85A24;
+            --secondary: #0048BA;
+            --accent: #00D4AA;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --dark: #0f172a;
+            --dark-2: #1e293b;
+            --dark-3: #334155;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            color: var(--light);
+        }
+        .navbar {
+            background: rgba(15,23,42,0.95);
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--light); }
+        
+        .hero {
+            padding: 80px 32px 40px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p { color: var(--gray); font-size: 1.125rem; line-height: 1.6; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 32px 80px; }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .product-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            border-color: rgba(255,255,255,0.12);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .badge-hot { background: linear-gradient(135deg, rgba(240,147,251,0.2), rgba(245,87,108,0.2)); color: #f5576c; }
+        .badge-new { background: linear-gradient(135deg, rgba(79,172,254,0.2), rgba(0,242,254,0.2)); color: #4facfe; }
+        .badge-popular { background: linear-gradient(135deg, rgba(67,233,123,0.2), rgba(56,249,215,0.2)); color: #43e97b; }
+        .product-icon { font-size: 3rem; margin-bottom: 16px; }
+        .product-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+        .product-price { font-size: 1.75rem; font-weight: 800; color: var(--accent); margin-bottom: 20px; }
+        .product-price small { font-size: 0.875rem; color: var(--gray); text-decoration: line-through; font-weight: 400; margin-left: 8px; }
+        .features { list-style: none; margin-bottom: 24px; flex: 1; }
+        .features li { padding: 8px 0; font-size: 0.875rem; color: var(--gray); border-bottom: 1px solid rgba(255,255,255,0.04); }
+        .features li:before { content: "✓ "; color: var(--success); font-weight: 700; margin-right: 8px; }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            text-decoration: none;
+            margin-bottom: 10px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        .btn-primary:hover { transform: scale(1.02); box-shadow: 0 10px 30px rgba(255,107,53,0.3); }
+        .btn-whatsapp { background: #25D366; color: white; }
+        .btn-whatsapp:hover { background: #128c7e; }
+        
+        .payment-section {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 48px;
+            text-align: center;
+            margin-top: 48px;
+        }
+        .payment-title { font-size: 1.75rem; font-weight: 700; margin-bottom: 24px; }
+        .payment-methods { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+        .payment-method {
+            background: rgba(255,255,255,0.05);
+            padding: 24px 32px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.06);
+            min-width: 200px;
+        }
+        .payment-method h3 { color: var(--accent); margin-bottom: 8px; font-size: 1rem; }
+        .payment-method p { font-size: 0.875rem; color: var(--gray); word-break: break-all; }
+        
+        footer {
+            text-align: center;
+            padding: 48px 32px;
+            color: var(--gray);
+            font-size: 0.875rem;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 40px 20px;
+        }
+        .modal-content {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--dark-2);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .modal-close {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--gray);
+            line-height: 1;
+        }
+        .modal-close:hover { color: var(--light); }
+        .modal h2 { margin-bottom: 20px; }
+        .modal-product { background: rgba(255,255,255,0.05); padding: 16px; border-radius: 12px; margin-bottom: 20px; }
+        .modal-product strong { color: var(--accent); font-size: 1.25rem; }
+        
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 6px; color: var(--gray); }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: var(--light);
+            font-size: 0.875rem;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="https://mahalaksmi.web.id/" class="logo">👑 MAHA LAKSHMI</a>
+        <div class="nav-links">
+            <a href="https://mahalaksmi.web.id/">Beranda</a>
+            <a href="https://mahalaksmi.web.id/admin">Admin</a>
+            <a href="https://wa.me/6281234567890">Kontak</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Digital Products Store</h1>
+        <p>Premium digital products untuk bisnis Anda - Instant download setelah pembayaran!</p>
+    </div>
+
+    <div class="container">
+        <div class="products-grid" id="productsGrid">
+            <div class="loading" style="grid-column:1/-1;text-align:center;padding:48px;color:var(--gray);">Memuat produk...</div>
+        </div>
+
+        <div class="payment-section">
+            <div class="payment-title">💳 Metode Pembayaran</div>
+            <div class="payment-methods">
+                <div class="payment-method">
+                    <h3>🏦 BCA Transfer</h3>
+                    <p>6485086645</p>
+                    <p>a/n: i Made Purna Ananda</p>
+                </div>
+                <div class="payment-method">
+                    <h3>📱 E-Wallet</h3>
+                    <p>Dana / OVO / GoPay</p>
+                    <p>0812-3456-7890</p>
+                </div>
+                <div class="payment-method">
+                    <h3>💰 USDT (TRC20)</h3>
+                    <p>TNFs1SP2C8HxGSZkSH3hJamf8ukgtnW7U6</p>
+                </div>
+            </div>
+            <p style="color:var(--gray);font-size:0.875rem;">Setelah transfer, kirim bukti pembayaran ke WhatsApp untuk konfirmasi dan menerima produk.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 MAHA LAKSHMI HOLDINGS | Platform Bisnis Digital Indonesia</p>
+        <p style="margin-top:8px;">📧 alex@mahalakshmi.io | 📱 WhatsApp: 0812-3456-7890</p>
+    </footer>
+
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2>Checkout</h2>
+            <div class="modal-product" id="modalProduct"></div>
+            <form id="checkoutForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="customerName" required placeholder="Nama Anda">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="customerEmail" required placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>WhatsApp</label>
+                    <input type="tel" id="customerWhatsapp" placeholder="0812-3456-7890">
+                </div>
+                <div class="form-group">
+                    <label>Metode Pembayaran</label>
+                    <select id="paymentMethod" required>
+                        <option value="bca">BCA Transfer</option>
+                        <option value="ewallet">E-Wallet (Dana/OVO/GoPay)</option>
+                        <option value="usdt">USDT TRC20</option>
+                    </select>
+                </div>
+                <input type="hidden" id="productId">
+                <input type="hidden" id="currency">
+                <button type="submit" class="btn btn-primary">Buat Pesanan</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.hostname === 'localhost'
+            ? 'http://localhost:8000'
+            : 'https://maha-lakshmi-corp.koyeb.app';
+        
+        async function loadProducts() {
+            try {
+                const res = await fetch(`${API_BASE}/api/sales/products`);
+                const products = await res.json();
+                renderProducts(products);
+            } catch (e) {
+                document.getElementById('productsGrid').innerHTML = '<div class="loading" style="grid-column:1/-1;text-align:center;">Gagal memuat produk.</div>';
+            }
+        }
+        
+        function renderProducts(products) {
+            const grid = document.getElementById('productsGrid');
+            if (!products.length) {
+                grid.innerHTML = '<div class="loading" style="grid-column:1/-1;text-align:center;">Belum ada produk.</div>';
+                return;
+            }
+            
+            grid.innerHTML = products.map(p => {
+                const originalPrice = p.currency === 'USD' ? '$49.99' : 'Rp 3.000.000';
+                const badgeClass = p.popular ? 'badge-hot' : 'badge-new';
+                const badgeText = p.popular ? '🔥 HOT' : '✨ NEW';
+                const icon = getProductIcon(p.category);
+                
+                return `
+                <div class="product-card">
+                    <span class="badge ${badgeClass}">${badgeText}</span>
+                    <div class="product-icon">${icon}</div>
+                    <div class="product-name">${p.name}</div>
+                    <div class="product-price">
+                        ${formatPrice(p.price_idr, p.price_usd, p.currency)}
+                        <small>${originalPrice}</small>
+                    </div>
+                    <ul class="features">
+                        ${p.features.map(f => `<li>${f}</li>`).join('')}
+                    </ul>
+                    <button class="btn btn-primary" onclick="openCheckout('${p.id}', '${p.name}', ${p.price_idr}, ${p.price_usd}, '${p.currency}')">
+                        💳 Beli Sekarang
+                    </button>
+                </div>
+                `;
+            }).join('');
+        }
+        
+        function formatPrice(idr, usd, currency) {
+            if (currency === 'USD') return '$' + usd.toFixed(2);
+            return 'Rp ' + Math.round(idr).toLocaleString('id-ID');
+        }
+        
+        function getProductIcon(category) {
+            const icons = {
+                'Marketing': '📈',
+                'Design': '🎨',
+                'Web': '🌐',
+                'Bundle': '🎯',
+                'Global': '🌍',
+            };
+            return icons[category] || '📦';
+        }
+        
+        function openCheckout(productId, productName, priceIdr, priceUsd, currency) {
+            document.getElementById('productId').value = productId;
+            document.getElementById('currency').value = currency;
+            document.getElementById('modalProduct').innerHTML = `
+                <strong>${productName}</strong><br>
+                <span style="color:var(--accent);font-size:1.25rem;font-weight:700;">
+                    ${formatPrice(priceIdr, priceUsd, currency)}
+                </span>
+            `;
+            document.getElementById('checkoutModal').style.display = 'block';
+        }
+        
+        function closeModal() {
+            document.getElementById('checkoutModal').style.display = 'none';
+        }
+        
+        async function submitOrder(e) {
+            e.preventDefault();
+            const productId = document.getElementById('productId').value;
+            const currency = document.getElementById('currency').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            
+            const body = {
+                customer: {
+                    name: document.getElementById('customerName').value,
+                    email: document.getElementById('customerEmail').value,
+                    whatsapp: document.getElementById('customerWhatsapp').value || '',
+                    country: 'Indonesia'
+                },
+                items: [{ product_id: productId, quantity: 1 }],
+                payment_method: paymentMethod,
+                currency: currency
+            };
+            
+            try {
+                const res = await fetch(`${API_BASE}/api/sales/orders`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                
+                if (!res.ok) {
+                    const err = await res.json();
+                    alert('Gagal: ' + (err.detail || 'Unknown error'));
+                    return;
+                }
+                
+                const order = await res.json();
+                const waText = encodeURIComponent(
+                    `Halo, saya sudah membuat pesanan ${order.order_id} untuk produk digital. ` +
+                    `Total: ${currency} ${order.total.toLocaleString()}. ` +
+                    `Berikut detail pembayaran:\n` +
+                    `${order.payment_details.label}\n` +
+                    `${JSON.stringify(order.payment_details.info, null, 2)}`
+                );
+                
+                alert(`Pesanan ${order.order_id} berhasil dibuat!\n\nTotal: ${currency} ${order.total.toLocaleString()}\n\nSilakan transfer sesuai instruksi dan kirim bukti ke WhatsApp.`);
+                closeModal();
+                window.open(`https://wa.me/6281234567890?text=${waText}`, '_blank');
+            } catch (err) {
+                alert('Gagal membuat pesanan: ' + err.message);
+            }
+        }
+        
+        loadProducts();
+    </script>
+</body>
+</html>

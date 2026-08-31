@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAURANGA VOICE</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            min-height: 100vh; 
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+        }
+        .container { 
+            background: white; 
+            border-radius: 25px; 
+            padding: 40px; 
+            max-width: 500px; 
+            width: 90%; 
+            text-align: center; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 { color: #25D366; margin-bottom: 10px; font-size: 2.5rem; }
+        .subtitle { color: #666; margin-bottom: 30px; font-size: 1.1rem; }
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 10px; 
+            background: #25D366; 
+            color: white; 
+            padding: 18px 35px; 
+            border-radius: 50px; 
+            text-decoration: none; 
+            font-size: 1.2rem; 
+            font-weight: 600; 
+            margin: 15px; 
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+        }
+        .btn:hover { 
+            background: #128C7E; 
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+        }
+        .btn-call { background: #FF6B35; box-shadow: 0 5px 20px rgba(255,107,53,0.4); }
+        .btn-call:hover { background: #E85A24; box-shadow: 0 8px 30px rgba(255,107,53,0.5); }
+        .info { margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 15px; }
+        .info h3 { color: #333; margin-bottom: 10px; }
+        .info p { color: #666; font-size: 0.95rem; line-height: 1.6; }
+        .phone { font-size: 1.5rem; color: #25D366; font-weight: 700; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎙️ GAURANGA VOICE</h1>
+        <p class="subtitle">Dengar suara GAURANGA sekarang!</p>
+        
+        <a href="https://wa.me/6281337558787?text=.声音" class="btn" target="_blank">
+            🔊 Dengar Suara GAURANGA
+        </a>
+        
+        <a href="https://wa.me/6281337558787?text=Halo%20GAURANGA!" class="btn btn-call" target="_blank">
+            💬 Chat WhatsApp
+        </a>
+        
+        <div class="info">
+            <h3>📱 Cara Kerja:</h3>
+            <p>Klik tombol di atas untuk membuka WhatsApp dan kirim pesan suara otomatis ke nomor GAURANGA. Dengar sapaan dari GAURANGA!</p>
+            <p class="phone">📞 0813-3755-8787</p>
+        </div>
+    </div>
+<script>/**
+ * MAHA LAKSHMI - Biometric Authentication Guard
+ */
+(function() {
+    'use strict';
+    const SESSION_KEY = 'maha_lakshmi_session';
+    
+    function checkAuth() {
+        if (window.location.pathname.includes('biometric-auth.html')) return true;
+        const session = localStorage.getItem(SESSION_KEY);
+        if (!session) { window.location.href = 'biometric-auth.html'; return false; }
+        try {
+            const d = JSON.parse(session);
+            if (Date.now() - d.timestamp < 86400000) return true;
+            localStorage.removeItem(SESSION_KEY);
+        } catch(e) {}
+        window.location.href = 'biometric-auth.html';
+        return false;
+    }
+    window.biometricLogout = function() { localStorage.removeItem(SESSION_KEY); window.location.href = 'biometric-auth.html'; };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkAuth);
+    else setTimeout(checkAuth, 100);
+})();
+</script></body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "version": "2.0.0",
+    "created": "2026-07-13",
+    "last_updated": "2026-07-25T08:27:00+08:00",
+    "total_entries": 1
+  },
+  "entries": [],
+  "execution_log": [],
+  "errors": [],
+  "ceo_share_payments": [],
+  "fresh_start": {
+    "timestamp": "2026-07-25T08:27:00+08:00",
+    "action": "FRESH_START_RESET",
+    "description": "All previous data cleared for fresh start. 100% CEO share to USDT TRC20. No BCA transfer.",
+    "distribution": {
+      "ceo_share_percent": 100,
+      "reinvest_percent": 0,
+      "team_bonus_percent": 0,
+      "csr_percent": 0
+    },
+    "destination": {
+      "type": "crypto_transfer",
+      "network": "TRC20",
+      "usdt_address": "TNFs1SP2C8HxGSZkSH3hJamf8ukgtnW7U6",
+      "holder": "[CEO_NAME_REDACTED]",
+      "label": "CEO USDT Wallet (TRC20)"
+    }
+  }
+}

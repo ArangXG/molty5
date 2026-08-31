@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "created": "2026-07-13",
+  "last_updated": "2026-07-13T11:50:00+08:00",
+  
+  "ceo": {
+    "name": "[CEO_NAME_REDACTED]",
+    "short_name": "[CEO_ALIAS_REDACTED]",
+    "whatsapp": "[PHONE_REDACTED]",
+    "email": "[EMAIL_REDACTED]"
+  },
+  
+  "flip_api": {
+    "enabled": true,
+    "api_url": "https://flip.id/api/transfer",
+    "api_key": "YOUR_FLIP_API_KEY",
+    "webhook_url": "",
+    "fee_per_transfer": 2500,
+    "status": "NOT_CONFIGURED"
+  },
+  
+  "transfer": {
+    "auto_enabled": false,
+    "schedule": "0 12 * * *",
+    "timezone": "Asia/Jakarta",
+    "destination": {
+      "bank": "BCA",
+      "bank_code": "BCA",
+      "account_number": "[BANK_ACCOUNT]",
+      "account_name": "[CEO_NAME_REDACTED]"
+    }
+  },
+  
+  "distribution": {
+    "ceo_share_percent": 80,
+    "reinvest_percent": 20,
+    "team_bonus_percent": 0,
+    "csr_percent": 0
+  },
+  "mgos_enterprise": {
+    "source": "MAHAAIOS_PRODUCTION_CONFIRMED",
+    "total_revenue_idr": 417900145,
+    "ceo_payout_idr": 334320116,
+    "ceo_payout_usdt_estimate": 19666.0
+  },
+  
+  "status": {
+    "api_configured": false,
+    "balance_sufficient": false,
+    "ready_for_transfer": false
+  }
+}

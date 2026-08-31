@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Bali EdTech Center</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}:root{--primary:#8B5CF6;--bg:#FAF5FF}.btn{padding:.75rem 1.5rem;border-radius:8px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem}.btn-primary{background:var(--primary);color:white}body{font-family:'Inter',sans-serif;background:var(--bg)}.navbar{background:white;padding:1rem 2rem;box-shadow:0 2px 10px rgba(0,0,0,.05)}.nav-container{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}.logo{font-size:1.5rem;font-weight:800;color:var(--primary)}.hero{padding:6rem 2rem 4rem;text-align:center;min-height:80vh;display:flex;flex-direction:column;justify-content:center}.hero h1{font-size:3rem;font-weight:800;margin-bottom:1rem}.hero h1 span{color:var(--primary)}.hero p{font-size:1.25rem;color:#6B7280;max-width:600px;margin:0 auto 2rem}.services{padding:5rem 2rem;background:white}.section-header{text-align:center;margin-bottom:3rem}.section-header h2{font-size:2.5rem;font-weight:800}.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;max-width:1200px;margin:0 auto}.service-card{background:var(--bg);padding:2rem;border-radius:16px;text-align:center}.service-icon{font-size:3rem;margin-bottom:1rem}.cta-section{padding:5rem 2rem;background:var(--primary);text-align:center;color:white}.cta-section .btn{background:white;color:var(--primary)}footer{background:#1A1A2E;color:white;padding:3rem 2rem;text-align:center}</style></head><body>
+<nav class="navbar"><div class="nav-container"><div class="logo">🎓 Bali EdTech Center</div><a href="https://wa.me/6281337558787" class="btn btn-primary">Daftar</a></div></nav>
+<section class="hero"><h1>Bali EdTech <span>Center</span></h1><p>Pusat edukasi teknologi di Bali. E-learning, kursus online, dan training untuk skill digital.</p><a href="https://wa.me/6281337558787" class="btn btn-primary">💬 Mulai Belajar</a></section>
+<section class="services"><div class="section-header"><h2>Kursus & Training</h2></div><div class="services-grid"><div class="service-card"><div class="service-icon">💻</div><h3>Web Development</h3><p>HTML, CSS, JavaScript, React, Laravel</p></div><div class="service-card"><div class="service-icon">🤖</div><h3>AI & Data Science</h3><p>Python, Machine Learning, Deep Learning</p></div><div class="service-card"><div class="service-icon">📱</div><h3>Mobile Development</h3><p>Flutter, React Native, iOS, Android</p></div><div class="service-card"><div class="service-icon">📊</div><h3>Digital Marketing</h3><p>SEO, Social Media, Ads, Analytics</p></div></div></section>
+<section class="cta-section"><h2>Upgrade Skill Anda!</h2><a href="https://wa.me/6281337558787" class="btn">💬 Daftar Sekarang</a></section>
+<footer><p>© 2026 Bali EdTech Center | MAHA LAKSHMI HOLDINGS</p><p style="margin-top:.5rem;opacity:.7">CEO: [CEO_NAME_REDACTED] | BCA [BANK_ACCOUNT]</p></footer>
+<script>/**
+ * MAHA LAKSHMI - Biometric Authentication Guard
+ */
+(function() {
+    'use strict';
+    const SESSION_KEY = 'maha_lakshmi_session';
+    
+    function checkAuth() {
+        if (window.location.pathname.includes('biometric-auth.html')) return true;
+        const session = localStorage.getItem(SESSION_KEY);
+        if (!session) { window.location.href = 'biometric-auth.html'; return false; }
+        try {
+            const d = JSON.parse(session);
+            if (Date.now() - d.timestamp < 86400000) return true;
+            localStorage.removeItem(SESSION_KEY);
+        } catch(e) {}
+        window.location.href = 'biometric-auth.html';
+        return false;
+    }
+    window.biometricLogout = function() { localStorage.removeItem(SESSION_KEY); window.location.href = 'biometric-auth.html'; };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkAuth);
+    else setTimeout(checkAuth, 100);
+})();
+</script></body></html>

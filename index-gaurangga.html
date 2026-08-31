@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAURANGA - AI Assistant Hub</title>
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GAURANGA">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23FF6B35' width='100' height='100' rx='20'/><text x='50' y='65' font-size='50' text-anchor='middle' fill='white'>🤖</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E85A24;
+            --secondary: #004E89;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --dark: #1A1A2E;
+            --light: #FFFFFF;
+            --gray: #6B7280;
+        }
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh; 
+            color: white;
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .logo { display: flex; align-items: center; gap: 15px; }
+        .logo-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, var(--primary), #F7C948); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .header-info { display: flex; align-items: center; gap: 20px; }
+        .status-badge { background: rgba(16, 185, 129, 0.2); color: var(--success); padding: 8px 20px; border-radius: 50px; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
+        .status-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; animation: pulse 2s infinite; }
+        
+        /* Container */
+        .container { max-width: 1400px; margin: 0 auto; padding: 100px 20px 20px; display: grid; grid-template-columns: 1fr 400px; gap: 30px; }
+        
+        /* Main Content */
+        .main-content { display: flex; flex-direction: column; gap: 20px; }
+        
+        /* GAURANGA Character */
+        .gauranga-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 25px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        .gauranga-avatar {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            box-shadow: 0 20px 60px rgba(255, 107, 53, 0.4);
+            animation: float 3s ease-in-out infinite;
+            position: relative;
+        }
+        .gauranga-avatar::before {
+            content: '';
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border: 3px solid rgba(255, 107, 53, 0.3);
+            border-radius: 50%;
+            animation: ripple 2s infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+        .gauranga-name { font-size: 2.5rem; font-weight: 800; margin-bottom: 10px; background: linear-gradient(135deg, var(--primary), #F7C948); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gauranga-role { color: var(--gray); font-size: 1.1rem; margin-bottom: 25px; }
+        .gauranga-status { display: inline-flex; align-items: center; gap: 10px; background: rgba(16, 185, 129, 0.15); color: var(--success); padding: 12px 25px; border-radius: 50px; font-weight: 500; }
+        
+        /* Speech Bubble */
+        .speech-bubble {
+            background: rgba(255, 107, 53, 0.1);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+            position: relative;
+        }
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 10px solid transparent;
+            border-bottom-color: rgba(255, 107, 53, 0.3);
+        }
+        .speech-text { font-size: 1.2rem; line-height: 1.8; }
+        .speech-time { font-size: 0.85rem; color: var(--gray); margin-top: 15px; }
+        
+        /* Voice Button */
+        .voice-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 25px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+        .voice-btn:hover { transform: scale(1.05); box-shadow: 0 15px 40px rgba(255, 107, 53, 0.5); }
+        .voice-btn:active { transform: scale(0.98); }
+        
+        /* Progress Section */
+        .progress-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 25px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .section-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+        .section-title i { color: var(--primary); }
+        
+        /* Project Progress */
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .project-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .project-name { font-weight: 600; display: flex; align-items: center; gap: 10px; }
+        .project-badge { font-size: 0.75rem; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+        .badge-active { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .badge-pending { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+        .badge-done { background: rgba(99, 102, 241, 0.2); color: #818CF8; }
+        .project-progress { height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+        .progress-fill { height: 100%; border-radius: 4px; transition: width 1s; }
+        .progress-fill.success { background: linear-gradient(90deg, var(--success), #34D399); }
+        .progress-fill.warning { background: linear-gradient(90deg, var(--warning), #FBBF24); }
+        .progress-fill.primary { background: linear-gradient(90deg, var(--primary), #F7C948); }
+        .project-meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--gray); }
+        
+        /* Chat Panel */
+        .chat-panel {
+            background: rgba(26, 26, 46, 0.95);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: calc(100vh - 130px);
+            position: fixed;
+            right: 20px;
+            top: 100px;
+            width: 380px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .chat-header { padding: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: flex; align-items: center; gap: 15px; }
+        .chat-avatar { width: 45px; height: 45px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+        .chat-info h3 { font-size: 1rem; font-weight: 600; }
+        .chat-info p { font-size: 0.85rem; color: var(--gray); }
+        .chat-messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .message { max-width: 85%; padding: 15px 20px; border-radius: 18px; font-size: 0.95rem; line-height: 1.5; }
+        .message-gauranga { background: rgba(255, 107, 53, 0.15); border: 1px solid rgba(255, 107, 53, 0.2); border-radius: 18px 18px 18px 5px; align-self: flex-start; }
+        .message-user { background: rgba(0, 78, 137, 0.3); border: 1px solid rgba(0, 78, 137, 0.4); border-radius: 18px 18px 5px 18px; align-self: flex-end; text-align: right; }
+        .message-time { font-size: 0.75rem; color: var(--gray); margin-top: 5px; }
+        .chat-input { padding: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; gap: 10px; }
+        .chat-input input { flex: 1; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 25px; padding: 12px 20px; color: white; font-size: 0.95rem; outline: none; }
+        .chat-input input:focus { border-color: var(--primary); }
+        .chat-input button { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border: none; color: white; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+        .chat-input button:hover { transform: scale(1.1); }
+        
+        /* KPI Cards */
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; }
+        .kpi-card { background: rgba(255, 255, 255, 0.05); border-radius: 15px; padding: 20px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .kpi-value { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+        .kpi-label { font-size: 0.85rem; color: var(--gray); margin-top: 5px; }
+        
+        /* Footer */
+        .footer { text-align: center; padding: 30px; color: var(--gray); font-size: 0.85rem; }
+        .footer a { color: var(--primary); text-decoration: none; }
+        
+        /* Animations */
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate { animation: slideIn 0.5s ease; }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .container { grid-template-columns: 1fr; }
+            .chat-panel { position: relative; right: auto; top: auto; width: 100%; height: 400px; margin-top: 20px; }
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .header { padding: 15px; }
+            .kpi-grid { grid-template-columns: 1fr; }
+            .gauranga-avatar { width: 150px; height: 150px; font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">🤖</div>
+            <span class="logo-text">GAURANGA</span>
+        </div>
+        <div class="header-info">
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                Online 24/7
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Left Column -->
+        <div class="main-content">
+            <!-- GAURANGA Character -->
+            <div class="gauranga-section">
+                <div class="gauranga-avatar">🤖</div>
+                <h1 class="gauranga-name">GAURANGA</h1>
+                <p class="gauranga-role">AI Assistant - MAHA LAKSHMI HOLDINGS</p>
+                <div class="gauranga-status">
+                    <span class="status-dot"></span>
+                    Aktif & Siap Melayani
+                </div>
+                
+                <div class="speech-bubble">
+                    <p class="speech-text" id="speechText">"Ya, [CEO_ALIAS_REDACTED]! Saya GAURANGA, asisten AI Anda! Saya siap membantu mengelola MAHA TUKANG dan semua proyek Anda. Klik tombol di bawah untuk dengar suara saya!"</p>
+                    <p class="speech-time" id="speechTime">Hari ini, 12:00 WIB</p>
+                </div>
+                
+                <button class="voice-btn" onclick="speakGauranga()">
+                    <i class="fas fa-volume-up"></i>
+                    Dengar GAURANGA
+                </button>
+            </div>
+            
+            <!-- KPI Summary -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-value">10</div>
+                    <div class="kpi-label">AI Agents</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">1</div>
+                    <div class="kpi-label">Proyek Aktif</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">100%</div>
+                    <div class="kpi-label">On Track</div>
+                </div>
+            </div>
+            
+            <!-- Project Progress -->
+            <div class="progress-section">
+                <h2 class="section-title">
+                    <i class="fas fa-rocket"></i>
+                    Progress Proyek
+                </h2>
+                
+                <!-- MAHA TUKANG -->
+                <div class="project-card animate">
+                    <div class="project-header">
+                        <span class="project-name">
+                            🚀 MAHA TUKANG Platform
+                        </span>
+                        <span class="project-badge badge-active">Aktif</span>
+                    </div>
+                    <div class="project-progress">
+                        <div class="progress-fill success" style="width: 85%;"></div>
+                    </div>
+                    <div class="project-meta">
+                        <span>85% Complete</span>
+                        <span>Target: Go-Live</span>
+                    </div>
+                </div>
+                
+                <!-- Landing Page -->
+                <div class="project-card animate">
+                    <div class="project-header">
+                        <span class="project-name">
+                            🌐 Landing Page
+                        </span>
+                        <span class="project-badge badge-done">Selesai</span>
+                    </div>
+                    <div class="project-progress">
+                        <div class="progress-fill success" style="width: 100%;"></div>
+                    </div>
+                    <div class="project-meta">
+                        <span>100% Complete</span>
+                        <span>Live</span>
+                    </div>
+                </div>
+                
+                <!-- AI Agents -->
+                <div class="project-card animate">
+                    <div class="project-header">
+                        <span class="project-name">
+                            🤖 10 AI Agents
+                        </span>
+                        <span class="project-badge badge-active">Aktif</span>
+                    </div>
+                    <div class="project-progress">
+                        <div class="progress-fill primary" style="width: 90%;"></div>
+                    </div>
+                    <div class="project-meta">
+                        <span>90% Complete</span>
+                        <span>Specifications Ready</span>
+                    </div>
+                </div>
+                
+                <!-- WhatsApp Integration -->
+                <div class="project-card animate">
+                    <div class="project-header">
+                        <span class="project-name">
+                            📱 WhatsApp Integration
+                        </span>
+                        <span class="project-badge badge-pending">Pending</span>
+                    </div>
+                    <div class="project-progress">
+                        <div class="progress-fill warning" style="width: 40%;"></div>
+                    </div>
+                    <div class="project-meta">
+                        <span>40% Complete</span>
+                        <span>Setup Required</span>
+                    </div>
+                </div>
+                
+                <!-- CEO Dashboard -->
+                <div class="project-card animate">
+                    <div class="project-header">
+                        <span class="project-name">
+                            📊 CEO Dashboard
+                        </span>
+                        <span class="project-badge badge-done">Selesai</span>
+                    </div>
+                    <div class="project-progress">
+                        <div class="progress-fill success" style="width: 100%;"></div>
+                    </div>
+                    <div class="project-meta">
+                        <span>100% Complete</span>
+                        <span>Ready to Use</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column - Chat Panel -->
+        <div class="chat-panel">
+            <div class="chat-header">
+                <div class="chat-avatar">🤖</div>
+                <div class="chat-info">
+                    <h3>GAURANGA AI</h3>
+                    <p>Online •响应速度快</p>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message message-gauranga">
+                    <p>Halo [CEO_ALIAS_REDACTED]! 👋 Selamat datang di GAURANGA Hub!</p>
+                    <span class="message-time">12:00 WIB</span>
+                </div>
+                <div class="message message-gauranga">
+                    <p>Saya adalah asisten AI Anda untuk mengelola semua proyek MAHA LAKSHMI HOLDINGS.</p>
+                    <span class="message-time">12:00 WIB</span>
+                </div>
+                <div class="message message-gauranga">
+                    <p>Di sini Anda bisa:</p>
+                    <p>• Lihat progress semua proyek real-time 📊</p>
+                    <p>• Ngobrol langsung dengan saya 💬</p>
+                    <p>• Dengar suara saya 🔊</p>
+                    <p>• Pantau 10 AI Agents 👀</p>
+                    <span class="message-time">12:00 WIB</span>
+                </div>
+                <div class="message message-gauranga">
+                    <p>Ada yang bisa saya bantu, [CEO_ALIAS_REDACTED]? 😊</p>
+                    <span class="message-time">12:00 WIB</span>
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Ketik pesan ke GAURANGA..." onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <p>GAURANGA AI Hub • Powered by MAHA LAKSHMI HOLDINGS • © 2026</p>
+        <p>CEO: [CEO_NAME_REDACTED] • BCA: [BANK_ACCOUNT]</p>
+    </div>
+    
+    <script>
+        // GAURANGA Responses
+        const gaurangaResponses = {
+            "halo": "Halo [CEO_ALIAS_REDACTED]! 👋 Senang bertemu dengan Anda! Ada yang bisa saya bantu hari ini?",
+            "hai": "Hai [CEO_ALIAS_REDACTED]! 😊 Saya GAURANGA, siap membantu! Apa kabar?",
+            "siapa kamu": "Saya GAURANGA, AI Assistant untuk MAHA LAKSHMI HOLDINGS! Saya dibuat untuk membantu [CEO_ALIAS_REDACTED]na Ananda mengelola semua proyek digital!",
+            "progress": "Saat ini progress MAHA TUKANG sudah 85%, [CEO_ALIAS_REDACTED]! Landing page sudah selesai, 10 AI agents sudah di-specify, dan CEO dashboard sudah ready! 🚀",
+            "maha tukang": "MAHA TUKANG adalah platform marketplace jasa tukang berbasis AI! Target kami Rp 100.000.000/bulan dengan 10 AI agents yang bekerja otomatis! 💪",
+            "default": "Baik [CEO_ALIAS_REDACTED]! Saya pahami. Saya akan mengerjakan itu untuk Anda! Apakah ada detail tambahan? 😊"
+        };
+        
+        // Speak function
+        function speakGauranga() {
+            if ('speechSynthesis' in window) {
+                const text = document.getElementById('speechText').innerText;
+                const msg = new SpeechSynthesisUtterance(text);
+                msg.lang = 'id-ID';
+                msg.rate = 0.95;
+                msg.pitch = 1.1;
+                speechSynthesis.speak(msg);
+            } else {
+                alert("Browser tidak support suara. Gunakan Chrome!");
+            }
+        }
+        
+        // Send message
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const messagesDiv = document.getElementById('chatMessages');
+            
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message message-user';
+            userMsg.innerHTML = `<p>${message}</p><span class="message-time">${getCurrentTime()}</span>`;
+            messagesDiv.appendChild(userMsg);
+            
+            // Clear input
+            input.value = '';
+            
+            // Scroll to bottom
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            
+            // GAURANGA response
+            setTimeout(() => {
+                const response = getResponse(message);
+                const gaurangaMsg = document.createElement('div');
+                gaurangaMsg.className = 'message message-gauranga';
+                gaurangaMsg.innerHTML = `<p>${response}</p><span class="message-time">${getCurrentTime()}</span>`;
+                messagesDiv.appendChild(gaurangaMsg);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                
+                // Update speech bubble
+                document.getElementById('speechText').innerText = `"${response}"`;
+                document.getElementById('speechTime').innerText = `Baru saja, ${getCurrentTime()}`;
+                
+                // Auto speak
+                const msg = new SpeechSynthesisUtterance(response);
+                msg.lang = 'id-ID';
+                msg.rate = 0.95;
+                speechSynthesis.speak(msg);
+            }, 1000);
+        }
+        
+        // Get response based on keyword
+        function getResponse(message) {
+            const lower = message.toLowerCase();
+            for (const [key, value] of Object.entries(gaurangaResponses)) {
+                if (lower.includes(key)) return value;
+            }
+            return gaurangaResponses.default;
+        }
+        
+        // Handle Enter key
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+        
+        // Get current time
+        function getCurrentTime() {
+            const now = new Date();
+            return now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+        }
+        
+        // Auto welcome
+        window.onload = function() {
+            setTimeout(() => {
+                speakGauranga();
+            }, 2000);
+        };
+        
+        // Update time display
+        setInterval(() => {
+            document.getElementById('speechTime').innerText = `Hari ini, ${getCurrentTime()}`;
+        }, 60000);
+    </script>
+<script>/**
+ * MAHA LAKSHMI - Biometric Authentication Guard
+ */
+(function() {
+    'use strict';
+    const SESSION_KEY = 'maha_lakshmi_session';
+    
+    function checkAuth() {
+        if (window.location.pathname.includes('biometric-auth.html')) return true;
+        const session = localStorage.getItem(SESSION_KEY);
+        if (!session) { window.location.href = 'biometric-auth.html'; return false; }
+        try {
+            const d = JSON.parse(session);
+            if (Date.now() - d.timestamp < 86400000) return true;
+            localStorage.removeItem(SESSION_KEY);
+        } catch(e) {}
+        window.location.href = 'biometric-auth.html';
+        return false;
+    }
+    window.biometricLogout = function() { localStorage.removeItem(SESSION_KEY); window.location.href = 'biometric-auth.html'; };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkAuth);
+    else setTimeout(checkAuth, 100);
+})();
+</script></body>
+</html>

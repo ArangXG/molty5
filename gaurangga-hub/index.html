@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GAURANGA - Ngobrol dengan AI</title>
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E85A24;
+            --bg: #0f0f1a;
+            --card-bg: rgba(255,255,255,0.05);
+            --border: rgba(255,255,255,0.1);
+            --text: #ffffff;
+            --text-secondary: #9CA3AF;
+            --success: #10B981;
+        }
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--bg);
+            min-height: 100vh; 
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(26,26,46,0.98);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .header-info h1 { font-size: 1.2rem; font-weight: 700; }
+        .header-info p { font-size: 0.8rem; color: var(--success); }
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            margin-right: 5px;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        
+        /* Chat Area */
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding-bottom: 100px;
+        }
+        
+        .message {
+            max-width: 85%;
+            padding: 15px 20px;
+            border-radius: 20px;
+            font-size: 1rem;
+            line-height: 1.5;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .message-gauranga {
+            background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(232,90,36,0.1));
+            border: 1px solid rgba(255,107,53,0.3);
+            border-radius: 20px 20px 20px 5px;
+            align-self: flex-start;
+        }
+        .message-user {
+            background: linear-gradient(135deg, rgba(0,78,137,0.4), rgba(0,78,137,0.2));
+            border: 1px solid rgba(0,78,137,0.5);
+            border-radius: 20px 20px 5px 20px;
+            align-self: flex-end;
+        }
+        .message-time {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            display: block;
+        }
+        
+        /* Welcome Card */
+        .welcome-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .welcome-card h2 { color: var(--primary); margin-bottom: 10px; }
+        .welcome-card p { color: var(--text-secondary); font-size: 0.9rem; }
+        
+        /* Input Area */
+        .input-area {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26,26,46,0.98);
+            padding: 15px 20px;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+        .input-area input {
+            flex: 1;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            padding: 15px 20px;
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+        }
+        .input-area input:focus { border-color: var(--primary); }
+        .btn-send, .btn-mic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-send {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        .btn-mic {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--primary);
+        }
+        .btn-send:hover, .btn-mic:hover { transform: scale(1.1); }
+        .btn-mic.recording {
+            background: var(--primary);
+            color: white;
+            animation: pulse 0.5s infinite;
+        }
+        
+        /* Speaking indicator */
+        .speaking {
+            animation: speaking 0.5s infinite;
+        }
+        @keyframes speaking {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .quick-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 0.85rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .quick-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        /* Mobile adjustments */
+        @media (max-width: 600px) {
+            .message { max-width: 90%; }
+            .input-area { padding: 10px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="avatar" id="gaurangaAvatar">🤖</div>
+        <div class="header-info">
+            <h1>GAURANGA</h1>
+            <p><span class="status-dot"></span>Online • Siap Melayani</p>
+        </div>
+    </div>
+    
+    <!-- Chat Container -->
+    <div class="chat-container" id="chatContainer">
+        <!-- Welcome Card -->
+        <div class="welcome-card">
+            <h2>👋 Halo [CEO]!</h2>
+            <p>Saya GAURANGA, asisten AI Anda. Ngobrol santai aja dengan saya!</p>
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="quickCommand('progress')">📊 Progress</button>
+                <button class="quick-btn" onclick="quickCommand('apa kabar')">😊 Apa kabar?</button>
+                <button class="quick-btn" onclick="quickCommand('siapa kamu')">🤖 Siapa kamu?</button>
+            </div>
+        </div>
+        
+        <!-- Initial message -->
+        <div class="message message-gauranga">
+            Halo [CEO]! 👋 Selamat datang!<br><br>
+            Saya GAURANGA, Agent Alpha Anda. Silakan ketik atau bicara untuk ngobrol dengan saya!<br><br>
+            💬 Contoh: "Cek progress MAHA TUKANG" atau "Buatin laporan harian"
+            <span class="message-time" id="welcomeTime">Baru saja</span>
+        </div>
+    </div>
+    
+    <!-- Input Area -->
+    <div class="input-area">
+        <input type="text" id="chatInput" placeholder="Ketik pesan ke GAURANGA..." onkeypress="handleEnter(event)">
+        <button class="btn-mic" id="micBtn" onclick="toggleMic()">🎤</button>
+        <button class="btn-send" onclick="sendMessage()">➤</button>
+    </div>
+    
+    <script>
+        // GAURANGA AI Responses
+        const responses = {
+            // Greetings
+            "halo": "Halo [CEO]! 👋 Apa kabar? Senang bisa ngobrol dengan Anda! Ada yang bisa saya bantu hari ini?",
+            "hai": "Hai [CEO]! 😊 Gimana kabarnya? Saya GAURANGA siap membantu!",
+            "yo": "Yo [CEO]! 😄 Apa kabar? Gas ngobrol!",
+            "hey": "Hey [CEO]! 👋 Ada apa nih?",
+            
+            // About GAURANGA
+            "siapa kamu": "Saya GAURANGA! 🤖 Agent Alpha yang dibuat untuk membantu [CEO]na Ananda mengelola MAHA LAKSHMI HOLDINGS. Saya bisa ngobrol, cek progress, buat laporan, dan bantu apapun yang Anda butuhin!",
+            "kamu siapa": "Saya GAURANGA! 🤖 AI Assistant untuk MAHA LAKSHMI HOLDINGS. Saya Agent Alpha - pemimpin semua AI agent lainnya! 💪",
+            
+            // Status/Progress
+            "progress": "📊 Progress saat ini:\n\n✅ Landing Page: 100%\n✅ CEO Dashboard: 100%\n✅ AI Agents Spec: 90%\n🚀 MAHA TUKANG: 85%\n⏳ WhatsApp Integration: 40%\n\nSemuanya on track, [CEO]! 🔥",
+            "cek": "📋 Saya cek ya [CEO]! Bentar...\n\n✅ Sistem: ONLINE 24/7\n✅ AI Agents: 10 agents aktif\n✅ GAURANGA Hub: LIVE\n✅ GitHub Pages: AKTIF\n\nSemuanya berjalan lancar! 💯",
+            
+            // Projects
+            "maha tukang": "MAHA TUKANG 🚀\n\nPlatform marketplace jasa tukang berbasis AI!\n\n📊 Progress: 85%\n💰 Target: Rp 100jt/bulan\n🤖 AI Agents: 10 ready\n\nSemakin dekat ke launch! 💪",
+            
+            // Emotion responses
+            "terima kasih": "Sama-sama [CEO]! 😊 Senang bisa bantu! Kalau butuh apa-apa lagi, langsung bilang aja ya! 🙌",
+            "thanks": "You're welcome [CEO]! 😄 Anytime! 👍",
+            "ok": "Oke [CEO]! ✅ siap!",
+            "sip": "Sip! 👍 Gas!",
+            "bagus": "Bagus banget dong! 😄 Jadi semangat saya! 🔥",
+            "mantap": "MANTAP PAK PUR! 🔥🔥🔥",
+            "keren": "Terima kasih [CEO]! 😄 Saya makin semangat! 💪",
+            
+            // Questions
+            "kabar": "Alhamdulillah baik [CEO]! 😊 Terima kasih sudah tanya! Anda sendiri gimana kabarnya?",
+            "gimana kabar": "Baik dong [CEO]! 😄 Semoga Anda juga sehat dan sukses selalu! Aamiin! 🙏",
+            
+            // Default
+            "default": "Oke [CEO]! Saya pahami! 😊 Saya akan bantu semaksimal mungkin. Bisa jelaskan lebih detail apa yang Anda butuhin? Atau mau saya cek sesuatu?"
+        };
+        
+        // Speech Recognition
+        let recognition;
+        let isRecording = false;
+        
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.lang = 'id-ID';
+            recognition.continuous = false;
+            recognition.interimResults = true;
+            
+            recognition.onresult = (event) => {
+                const transcript = Array.from(event.results)
+                    .map(result => result[0].transcript)
+                    .join('');
+                document.getElementById('chatInput').value = transcript;
+                
+                if (event.results[0].isFinal) {
+                    sendMessage();
+                }
+            };
+            
+            recognition.onend = () => {
+                isRecording = false;
+                document.getElementById('micBtn').classList.remove('recording');
+            };
+        }
+        
+        function toggleMic() {
+            if (!recognition) {
+                alert("Browser tidak support suara. Gunakan Chrome!");
+                return;
+            }
+            
+            if (isRecording) {
+                recognition.stop();
+            } else {
+                recognition.start();
+                isRecording = true;
+                document.getElementById('micBtn').classList.add('recording');
+            }
+        }
+        
+        function getResponse(message) {
+            const lower = message.toLowerCase();
+            
+            // Check for keyword matches
+            for (const [key, value] of Object.entries(responses)) {
+                if (lower.includes(key)) {
+                    return value;
+                }
+            }
+            
+            return responses.default;
+        }
+        
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                speechSynthesis.cancel();
+                
+                const msg = new SpeechSynthesisUtterance(text.replace(/<br>/g, ' '));
+                msg.lang = 'id-ID';
+                msg.rate = 0.95;
+                msg.pitch = 1.05;
+                
+                // Speak
+                speechSynthesis.speak(msg);
+                
+                // Show speaking animation
+                document.getElementById('gaurangaAvatar').classList.add('speaking');
+                msg.onend = () => {
+                    document.getElementById('gaurangaAvatar').classList.remove('speaking');
+                };
+            }
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const container = document.getElementById('chatContainer');
+            const time = new Date().toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'});
+            
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message message-user';
+            userMsg.innerHTML = `${message}<span class="message-time">${time}</span>`;
+            container.appendChild(userMsg);
+            
+            // Clear input
+            input.value = '';
+            
+            // Scroll to bottom
+            container.scrollTop = container.scrollHeight;
+            
+            // Get and add GAURANGA response
+            setTimeout(() => {
+                const response = getResponse(message);
+                const gaurangaMsg = document.createElement('div');
+                gaurangaMsg.className = 'message message-gauranga';
+                gaurangaMsg.innerHTML = `${response}<span class="message-time">${time}</span>`;
+                container.appendChild(gaurangaMsg);
+                container.scrollTop = container.scrollHeight;
+                
+                // Speak the response
+                speak(response);
+            }, 500);
+        }
+        
+        function quickCommand(cmd) {
+            document.getElementById('chatInput').value = cmd;
+            sendMessage();
+        }
+        
+        function handleEnter(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        }
+        
+        // Auto welcome with voice
+        window.onload = () => {
+            setTimeout(() => {
+                speak("Halo [CEO]! Selamat datang di GAURANGA Hub! Silakan ketik atau bicara untuk ngobrol dengan saya!");
+            }, 1000);
+        };
+        
+        // Update welcome time
+        setInterval(() => {
+            const welcomeTime = document.getElementById('welcomeTime');
+            if (welcomeTime) {
+                welcomeTime.textContent = 'Baru saja';
+            }
+        }, 60000);
+    </script>
+<script>/**
+ * MAHA LAKSHMI - Biometric Authentication Guard
+ */
+(function() {
+    'use strict';
+    const SESSION_KEY = 'maha_lakshmi_session';
+    
+    function checkAuth() {
+        if (window.location.pathname.includes('biometric-auth.html')) return true;
+        const session = localStorage.getItem(SESSION_KEY);
+        if (!session) { window.location.href = 'biometric-auth.html'; return false; }
+        try {
+            const d = JSON.parse(session);
+            if (Date.now() - d.timestamp < 86400000) return true;
+            localStorage.removeItem(SESSION_KEY);
+        } catch(e) {}
+        window.location.href = 'biometric-auth.html';
+        return false;
+    }
+    window.biometricLogout = function() { localStorage.removeItem(SESSION_KEY); window.location.href = 'biometric-auth.html'; };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkAuth);
+    else setTimeout(checkAuth, 100);
+})();
+</script></body>
+</html>

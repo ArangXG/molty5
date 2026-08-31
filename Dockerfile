@@ -1,21 +1,46 @@
-FROM python:3.11-slim
+# syntax=docker/dockerfile:1
+FROM python:3.11-slim AS base
 
 WORKDIR /app
 
-# Install dependencies first (cache layer for fast rebuilds)
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# System dependencies for building Python packages
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    g++ \
+    libffi-dev \
+    libssl-dev \
+    && rm -rf /var/lib/apt/lists/*
 
-# Copy bot source
-COPY bot/ ./bot/
+# Install backend dependencies only
+COPY backend/requirements.txt ./backend/requirements.txt
+RUN pip install --no-cache-dir -r backend/requirements.txt
 
-# Create dirs for credentials and memory persistence
-RUN mkdir -p /app/dev-agent /root/.molty-royale
+# ============================================================
+# Test stage
+# ============================================================
+FROM base AS test
 
-# Railway injects PORT env var; default 8080 for dashboard
-EXPOSE 8080
+COPY requirements-test.txt .
+RUN pip install --no-cache-dir -r requirements-test.txt
 
-# Railway: env vars injected at runtime, volumes configured via dashboard
-# Local Docker: use docker run --env-file .env -v molty-data:/root/.molty-royale
+COPY . .
+RUN ruff check backend/ || true
+RUN pytest backend/tests/ -v --tb=short
 
-CMD ["python", "-m", "bot.main"]
+# ============================================================
+# Production stage — MAHA LAKSHMI Backend + Frontend
+# ============================================================
+FROM base AS production
+
+COPY backend ./backend
+COPY maha-lakshmi ./maha-lakshmi
+COPY maha-command-center ./maha-command-center
+COPY index.html ./
+COPY CNAME ./
+
+ENV PYTHONUNBUFFERED=1
+
+EXPOSE 8000
+
+# Render provides PORT automatically; respect it at runtime
+CMD ["sh", "-c", "python3 -m uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8000} --log-level info"]

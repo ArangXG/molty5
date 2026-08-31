@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEO Dashboard - MAHA LAKSHMI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--p:#1a5f5a;--pd:#0d3d3a;--g:#22c55e;--w:#f59e0b;--r:#ef4444;--b:#3b82f6}
+        body{font-family:'Nunito',sans-serif;background:#0f172a;color:white}
+        .header{background:linear-gradient(135deg,var(--p),#0d2f2c);padding:30px;text-align:center;border-bottom:3px solid var(--g)}
+        .header h1{font-family:'Playfair Display',serif;font-size:2.2rem;margin-bottom:5px}
+        .header p{color:#94a3b8}
+        .container{max-width:1400px;margin:0 auto;padding:25px}
+        .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:25px}
+        .kpi-card{background:linear-gradient(135deg,#1e293b,#334155);border-radius:16px;padding:25px;text-align:center;border:1px solid #475569}
+        .kpi-icon{width:55px;height:55px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin:0 auto 15px}
+        .kpi-value{font-size:2.2rem;font-weight:700;color:var(--g)}
+        .kpi-label{color:#94a3b8;font-size:0.9rem;margin-top:5px}
+        .card{background:linear-gradient(135deg,#1e293b,#334155);border-radius:16px;padding:25px;margin-bottom:20px;border:1px solid #475569}
+        .card-title{font-size:1.1rem;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px;color:#f1f5f9}
+        .grid-2{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+        .pie-container{display:flex;justify-content:center;align-items:center;margin:20px 0}
+        .pie{width:200px;height:200px;border-radius:50%;background:conic-gradient(var(--g) 0deg 216deg,#3b82f6 216deg 306deg,#f59e0b 306deg 342deg,#ef4444 342deg 360deg);position:relative}
+        .pie-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100px;height:100px;background:#1e293b;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2rem;text-align:center}
+        .legend{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}
+        .legend-item{display:flex;align-items:center;gap:10px;padding:10px;background:#0f172a;border-radius:10px}
+        .legend-color{width:15px;height:15px;border-radius:4px}
+        .legend-text{flex:1;font-size:0.85rem}
+        .legend-value{font-weight:700}
+        .transfer-card{background:linear-gradient(135deg,#166534,#15803d);border-radius:16px;padding:30px;text-align:center;border:2px solid var(--g)}
+        .transfer-amount{font-size:3rem;font-weight:700;margin:15px 0}
+        .transfer-btn{background:white;color:#166534;padding:15px 40px;border:none;border-radius:12px;font-size:1.1rem;font-weight:700;cursor:pointer;margin-top:15px}
+        .transfer-btn:hover{background:#f1f5f9}
+        .progress-bar{background:#0f172a;border-radius:10px;height:25px;overflow:hidden;margin:15px 0}
+        .progress-fill{height:100%;background:linear-gradient(90deg,var(--g),#16a34a);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:600;border-radius:10px}
+        .agent-list{list-style:none}
+        .agent-item{display:flex;align-items:center;gap:15px;padding:12px;background:#0f172a;border-radius:10px;margin-bottom:10px}
+        .agent-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem}
+        .agent-info{flex:1}
+        .agent-name{font-weight:600}
+        .agent-region{font-size:0.8rem;color:#94a3b8}
+        .agent-revenue{font-weight:700;color:var(--g)}
+        table{width:100%;border-collapse:collapse}
+        th{text-align:left;padding:12px 15px;background:#0f172a;color:#94a3b8;font-size:0.8rem;text-transform:uppercase;border-bottom:2px solid #334155}
+        td{padding:12px 15px;border-bottom:1px solid #334155}
+        .badge{padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:600;display:inline-block}
+        .badge-g{background:#166534;color:#dcfce7}
+        .live{animation:pulse 2s infinite}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>👑 CEO COMMAND CENTER</h1>
+        <p>MAHA LAKSHMI HOLDINGS - [CEO_ALIAS_REDACTED]</p>
+        <p style="margin-top:10px"><span class="live" style="color:var(--g)">● LIVE</span> | <span id="datetime"></span> WIB</p>
+    </div>
+    
+    <div class="container">
+        <div class="kpi">
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:var(--g)"><i class="fas fa-coins"></i></div>
+                <div class="kpi-value">$26,150</div>
+                <div class="kpi-label">💰 Today's Revenue</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:var(--b)"><i class="fas fa-hand-holding-usd"></i></div>
+                <div class="kpi-value">$750,000</div>
+                <div class="kpi-label">🎯 Monthly Target</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:var(--w)"><i class="fas fa-percentage"></i></div>
+                <div class="kpi-value">3.5%</div>
+                <div class="kpi-label">📊 Progress</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background:#8b5cf6"><i class="fas fa-globe"></i></div>
+                <div class="kpi-value">42</div>
+                <div class="kpi-label">🌐 Countries</div>
+            </div>
+        </div>
+        
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-chart-pie" style="color:var(--g)"></i> Revenue Distribution</div>
+                <div class="pie-container">
+                    <div class="pie">
+                        <div class="pie-center">
+                            $26,150<br><span style="font-size:0.8rem;color:#94a3b8">TODAY</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="legend">
+                    <div class="legend-item"><div class="legend-color" style="background:var(--g)"></div><div class="legend-text">CEO [CEO_ALIAS_REDACTED]<br><span class="legend-value">$15,690</span></div></div>
+                    <div class="legend-item"><div class="legend-color" style="background:var(--b)"></div><div class="legend-text">Reinvestment<br><span class="legend-value">$6,538</span></div></div>
+                    <div class="legend-item"><div class="legend-color" style="background:var(--w)"></div><div class="legend-text">Team Bonus<br><span class="legend-value">$2,615</span></div></div>
+                    <div class="legend-item"><div class="legend-color" style="background:var(--r)"></div><div class="legend-text">Charity<br><span class="legend-value">$1,308</span></div></div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title"><i class="fas fa-crown" style="color:var(--w)"></i> CEO Earnings</div>
+                <div style="text-align:center">
+                    <div style="font-size:1rem;color:#94a3b8">Today's Share (60%)</div>
+                    <div style="font-size:2.5rem;font-weight:700;color:var(--g);margin:15px 0">$15,690</div>
+                    <div style="font-size:1.5rem;font-weight:700">Rp 243,195,000</div>
+                </div>
+                <div class="transfer-card" style="margin-top:20px">
+                    <div style="font-size:0.9rem;opacity:0.9">TRANSFER TO</div>
+                    <div style="font-size:1.3rem;font-weight:700;margin:5px 0">BCA [BANK_ACCOUNT]</div>
+                    <div style="font-size:0.9rem;opacity:0.9">a/n Prahlad</div>
+                    <button class="transfer-btn" onclick="alert('Transfer initiated! Amount: Rp 243,195,000')">
+                        <i class="fas fa-paper-plane"></i> TRANSFER NOW
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-title"><i class="fas fa-chart-line" style="color:var(--g)"></i> Monthly Target Progress</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:3.5%">3.5% - $26,150 / $750,000</div></div>
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:#94a3b8;margin-top:10px">
+                <span>Generated: $26,150</span>
+                <span>Remaining: $723,850</span>
+            </div>
+        </div>
+        
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-trophy" style="color:var(--w)"></i> Top Countries</div>
+                <table>
+                    <thead><tr><th>#</th><th>Country</th><th>Revenue</th><th>Sales</th><th>Agent</th></tr></thead>
+                    <tbody>
+                        <tr><td>🥇</td><td>🇺🇸 United States</td><td style="color:var(--g)">$4,500</td><td>320</td><td>Alex</td></tr>
+                        <tr><td>🥈</td><td>🇮🇩 Indonesia</td><td style="color:var(--g)">$3,800</td><td>280</td><td>Aiko</td></tr>
+                        <tr><td>🥉</td><td>🇬🇧 United Kingdom</td><td style="color:var(--g)">$3,200</td><td>250</td><td>Hans</td></tr>
+                        <tr><td>4</td><td>🇩🇪 Germany</td><td style="color:var(--g)">$2,800</td><td>220</td><td>Marie</td></tr>
+                        <tr><td>5</td><td>🇸🇬 Singapore</td><td style="color:var(--g)">$2,500</td><td>200</td><td>Yuki</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="card">
+                <div class="card-title"><i class="fas fa-fire" style="color:var(--r)"></i> Top Products</div>
+                <table>
+                    <thead><tr><th>Product</th><th>Revenue</th><th>Units</th></tr></thead>
+                    <tbody>
+                        <tr><td>🎮 Google Play GC</td><td style="color:var(--g)">$2,500</td><td>250</td></tr>
+                        <tr><td>🔐 NordVPN</td><td style="color:var(--g)">$2,200</td><td>37</td></tr>
+                        <tr><td>💳 Steam Wallet</td><td style="color:var(--g)">$1,800</td><td>180</td></tr>
+                        <tr><td>📺 Netflix</td><td style="color:var(--g)">$1,500</td><td>100</td></tr>
+                        <tr><td>⚡ PLN Token</td><td style="color:var(--g)">$1,200</td><td>240</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-title"><i class="fas fa-robot" style="color:#8b5cf6"></i> AI Agents Performance</div>
+            <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:15px">
+                <div style="background:#0f172a;padding:15px;border-radius:12px;text-align:center">
+                    <div style="width:45px;height:45px;background:var(--g);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-weight:700">A</div>
+                    <div style="font-weight:600">Alex</div>
+                    <div style="font-size:0.8rem;color:#94a3b8">USA</div>
+                    <div style="color:var(--g);font-weight:700;margin-top:5px">$4,500</div>
+                </div>
+                <div style="background:#0f172a;padding:15px;border-radius:12px;text-align:center">
+                    <div style="width:45px;height:45px;background:#3b82f6;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-weight:700">A</div>
+                    <div style="font-weight:600">Aiko</div>
+                    <div style="font-size:0.8rem;color:#94a3b8">Indonesia</div>
+                    <div style="color:var(--g);font-weight:700;margin-top:5px">$3,800</div>
+                </div>
+                <div style="background:#0f172a;padding:15px;border-radius:12px;text-align:center">
+                    <div style="width:45px;height:45px;background:var(--w);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-weight:700">H</div>
+                    <div style="font-weight:600">Hans</div>
+                    <div style="font-size:0.8rem;color:#94a3b8">UK</div>
+                    <div style="color:var(--g);font-weight:700;margin-top:5px">$3,200</div>
+                </div>
+                <div style="background:#0f172a;padding:15px;border-radius:12px;text-align:center">
+                    <div style="width:45px;height:45px;background:#ec4899;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-weight:700">M</div>
+                    <div style="font-weight:600">Marie</div>
+                    <div style="font-size:0.8rem;color:#94a3b8">Germany</div>
+                    <div style="color:var(--g);font-weight:700;margin-top:5px">$2,800</div>
+                </div>
+                <div style="background:#0f172a;padding:15px;border-radius:12px;text-align:center">
+                    <div style="width:45px;height:45px;background:#14b8a6;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-weight:700">Y</div>
+                    <div style="font-weight:600">Yuki</div>
+                    <div style="font-size:0.8rem;color:#94a3b8">Singapore</div>
+                    <div style="color:var(--g);font-weight:700;margin-top:5px">$2,500</div>
+                </div>
+                <div style="background:#0f172a;padding:15px;border-radius:12px;text-align:center">
+                    <div style="width:45px;height:45px;background:#f97316;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-weight:700">C</div>
+                    <div style="font-weight:600">Chen</div>
+                    <div style="font-size:0.8rem;color:#94a3b8">Japan</div>
+                    <div style="color:var(--g);font-weight:700;margin-top:5px">$2,400</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function updateDateTime(){
+            const now=new Date();
+            const options={weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Asia/Jakarta'};
+            document.getElementById('datetime').textContent=now.toLocaleString('id-ID',options);
+        }
+        setInterval(updateDateTime,1000);
+        updateDateTime();
+    </script>
+<script>/**
+ * MAHA LAKSHMI - Biometric Authentication Guard
+ */
+(function() {
+    'use strict';
+    const SESSION_KEY = 'maha_lakshmi_session';
+    
+    function checkAuth() {
+        if (window.location.pathname.includes('biometric-auth.html')) return true;
+        const session = localStorage.getItem(SESSION_KEY);
+        if (!session) { window.location.href = 'biometric-auth.html'; return false; }
+        try {
+            const d = JSON.parse(session);
+            if (Date.now() - d.timestamp < 86400000) return true;
+            localStorage.removeItem(SESSION_KEY);
+        } catch(e) {}
+        window.location.href = 'biometric-auth.html';
+        return false;
+    }
+    window.biometricLogout = function() { localStorage.removeItem(SESSION_KEY); window.location.href = 'biometric-auth.html'; };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkAuth);
+    else setTimeout(checkAuth, 100);
+})();
+</script></body>
+</html>

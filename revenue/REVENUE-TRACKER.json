@@ -1,0 +1,64 @@
+{
+  "tracker": {
+    "created": "2026-07-22",
+    "last_updated": "2026-07-22T01:50:00",
+    "version": "2.0.0",
+    "ceo": "i Made Purna Ananda",
+    "usdt_wallet": "TNFs1SP2C8HxGSJkSH3hJamf8ukgtnW7U6",
+    "bca_account": "6485086645",
+    "note": "RESET 2026-07-22 - FAKE ENTRIES REMOVED. Only record REAL payments."
+  },
+  "totals": {
+    "all_time": {
+      "total_revenue_usd": 0,
+      "total_revenue_idr": 0,
+      "total_transactions": 0,
+      "total_profit_80": 0
+    },
+    "this_month": {
+      "month": "2026-07",
+      "total_revenue_usd": 0,
+      "total_revenue_idr": 0,
+      "total_transactions": 0,
+      "total_profit_80": 0
+    },
+    "this_week": {
+      "week_start": "2026-07-22",
+      "total_revenue_usd": 0,
+      "total_revenue_idr": 0,
+      "total_transactions": 0,
+      "total_profit_80": 0
+    },
+    "today": {
+      "date": "2026-07-22",
+      "total_revenue_usd": 0,
+      "total_revenue_idr": 0,
+      "total_transactions": 0,
+      "total_profit_80": 0
+    }
+  },
+  "transactions": [],
+  "pending_invoices": [],
+  "deals_pipeline": {
+    "negotiating": [],
+    "ready_to_invoice": [],
+    "invoiced": [],
+    "paid": []
+  },
+  "settings": {
+    "currency_rate_usd_to_idr": 16000,
+    "daily_transfer_time": "23:59",
+    "timezone": "Asia/Jakarta",
+    "notification_enabled": true
+  },
+  "audit_log": [
+    {
+      "timestamp": "2026-07-22T01:50:00",
+      "action": "RESET_CORRECTION",
+      "description": "Fake revenue entries removed. Previous entries (Four Seasons, AYANA, COMO) were TEST DATA, not real sales.",
+      "previous_total": 1000.00,
+      "new_total": 0.00,
+      "corrected_by": "GAURANGA"
+    }
+  ]
+}

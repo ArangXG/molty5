@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2026-07-25",
+    "description": "Valid Transfer Tracker - Fresh start. Only REAL verified transfers.",
+    "last_updated": "2026-07-25T08:27:00+08:00",
+    "distribution": {
+      "ceo_share_percent": 100,
+      "reinvest_percent": 0
+    },
+    "destination": {
+      "type": "crypto_transfer",
+      "network": "TRC20",
+      "usdt_address": "TNFs1SP2C8HxGSZkSH3hJamf8ukgtnW7U6",
+      "holder": "[CEO_NAME_REDACTED]",
+      "label": "CEO USDT Wallet (TRC20)"
+    }
+  },
+  "total_revenue": {
+    "all_time": 0.0,
+    "pending_distribution": 0.0,
+    "distributed": 0
+  },
+  "pending_transfers": [],
+  "completed_transfers": [],
+  "audit_log": [
+    {
+      "timestamp": "2026-07-25T08:27:00+08:00",
+      "action": "FRESH_START",
+      "description": "Fresh start reset. All previous data cleared. 100% CEO share to USDT TRC20 wallet."
+    }
+  ]
+}
